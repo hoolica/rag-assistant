@@ -1,8 +1,8 @@
-# Mes papiers — a private assistant for your personal documents
+# A private assistant for your personal documents
 
 Personal project. We all sign contracts we never read again: lease, home insurance, phone plan, warranties, credit card terms, gym membership. And the day you have a question ("does my insurance cover water damage?", "how much notice do I need to cancel my gym?"), you can't find the clause anymore.
 
-**Mes papiers** ("my papers") answers those questions in plain French, using your own documents (Markdown, text, PDF):
+**My papers** answers those questions in plain French, using your own documents (Markdown, text, PDF):
 
 - **Private.** The open-source LLM runs locally with Ollama: your personal documents never leave your computer.
 - **Verifiable.** Every answer cites the document and the section it comes from.
