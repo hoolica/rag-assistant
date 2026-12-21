@@ -22,6 +22,8 @@ class PrefixedEmbeddings(Embeddings):
     """Ajoute un préfixe de tâche avant chaque texte, différent pour les morceaux indexés et pour les
     questions (convention de nomic-embed-text). Le texte enregistré dans Chroma n'est pas modifié."""
 
+    BATCH = 64
+
     def __init__(self, inner: Embeddings, query_prefix: str = "", doc_prefix: str = ""):
         self.inner = inner
         self.query_prefix = query_prefix
@@ -32,7 +34,19 @@ class PrefixedEmbeddings(Embeddings):
         return f"{prefix} {text}" if prefix else text
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return self.inner.embed_documents([self._with(self.doc_prefix, t) for t in texts])
+        # Par lots : Ollama plante si on lui envoie d'un coup tous les morceaux d'un gros rapport (1 850).
+        out: list[list[float]] = []
+        for i in range(0, len(texts), self.BATCH):
+            batch = [self._with(self.doc_prefix, t) for t in texts[i : i + self.BATCH]]
+            for attempt in range(1, 4):
+                try:
+                    out += self.inner.embed_documents(batch)
+                    break
+                except Exception:  # serveur en redémarrage : on patiente, puis on abandonne au 3e échec
+                    if attempt == 3:
+                        raise
+                    time.sleep(5 * attempt)
+        return out
 
     def embed_query(self, text: str) -> list[float]:
         return self.inner.embed_query(self._with(self.query_prefix, text))
