@@ -1,0 +1,171 @@
+# Questions à valider
+
+50 questions tirées des rapports. Les 40 qui ont une réponse ont leurs extraits retrouvés automatiquement à la page citée ;
+il reste à confirmer que la question est claire et que la réponse est la bonne. Chaque lien ouvre le PDF officiel à la page source.
+
+## Fait simple
+
+- [ ] **q01. Combien de conseillers et professionnels CGI comptait-elle dans le monde à l'exercice 2025 ?**
+  - Réponse : Environ 94 000.
+  - Source : [CGI 2025, p. 11](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=11)
+- [ ] **q02. Combien de magasins d'alimentation compte le réseau de Metro selon son rapport annuel 2025 ?**
+  - Réponse : 1 006 magasins d'alimentation.
+  - Source : [Metro 2025, p. 2](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=2)
+- [ ] **q03. À quelle date Dollarama a-t-elle acquis The Reject Shop ?**
+  - Réponse : Le 21 juillet 2025.
+  - Source : [Dollarama 2026, p. 2](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2025/06/Q4FY26-DOL-MDA-FR-web.pdf#page=2)
+- [ ] **q04. Sous quelles enseignes Dollarama est-elle présente au Canada, en Australie et en Amérique latine ?**
+  - Réponse : Dollarama au Canada, The Reject Shop en Australie et Dollarcity en Amérique latine.
+  - Source : [Dollarama 2026, p. 2](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2025/06/Q4FY26-DOL-MDA-FR-web.pdf#page=2)
+- [ ] **q05. Quand Cascades a-t-elle fermé son usine de Niagara Falls, et que produisait cette usine ?**
+  - Réponse : Fermeture à compter du 11 août 2025 ; l'usine fabriquait du papier cannelure.
+  - Source : [Cascades 2025, p. 10](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2025-Rapport_Annuel.pdf#page=10)
+- [ ] **q06. À combien BCE a-t-elle ramené son objectif de dividende annualisé par action ordinaire pour 2025 ?**
+  - Réponse : À 1,75 $, au lieu de 3,99 $.
+  - Source : [BCE 2025, p. 10](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=10)
+- [ ] **q07. Quelle participation BCE a-t-elle vendue dans MLSE en 2025, et pour quel produit brut ?**
+  - Réponse : 37,5 %, pour un produit brut de 4,7 milliards $.
+  - Source : [BCE 2025, p. 116](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=116)
+- [ ] **q08. De combien le taux de désabonnement des services mobiles postpayés de BCE s'est-il amélioré en 2025 ?**
+  - Réponse : De 11 points de base.
+  - Source : [BCE 2025, p. 66](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=66)
+- [ ] **q09. Quand Gildan a-t-elle annoncé puis conclu l'acquisition de HanesBrands ?**
+  - Réponse : Annoncée le 13 août 2025, conclue le 1er décembre 2025.
+  - Source : [Gildan 2025, p. 3](https://gildancorp.com/media/uploads/reports/bgildan_-_2025_annual_report_fr_b8aeubH.pdf#page=3)
+- [ ] **q10. Quelle part de la puissance installée de Boralex est couverte par des contrats de vente d'énergie, et pour quelle durée résiduelle moyenne ?**
+  - Réponse : 90 % de la puissance installée, avec une durée résiduelle moyenne de 10 ans à la fin de 2025.
+  - Source : [Boralex 2025, p. 7](https://www.boralex.com/sites/default/files/2026-02/rapportannuel2025_fr.pdf#page=7)
+- [ ] **q11. Quelle est la puissance installée totale de Boralex dans son rapport annuel 2025 ?**
+  - Réponse : 3 783 MW.
+  - Source : [Boralex 2025, p. 8](https://www.boralex.com/sites/default/files/2026-02/rapportannuel2025_fr.pdf#page=8)
+- [ ] **q12. Combien d'employés WSP comptait-elle environ à la fin de 2024 ?**
+  - Réponse : Environ 72 800.
+  - Source : [WSP 2024, p. 4](https://www.wsp.com/-/media/investors/reports/quarterly/fr/2024/t4/wsp-gl-mda-q42024-fr.pdf#page=4)
+- [ ] **q13. Depuis combien d'années consécutives le dividende de Metro augmente-t-il, selon son rapport annuel 2025 ?**
+  - Réponse : 31 années consécutives.
+  - Source : [Metro 2025, p. 6](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=6)
+- [ ] **q14. Quelle était la valeur de l'actif net ajustée par action de Power Corporation au 31 décembre 2025, et de combien a-t-elle augmenté sur un an ?**
+  - Réponse : 85,77 $, en hausse de 42 %.
+  - Source : [Power Corporation 2025, p. 10](https://2025.powercorporation.com/documents/bpcc-rapport-annuel-2025-fr.pdf#page=10)
+
+## Chiffre dans un tableau
+
+- [ ] **q15. Quel a été le chiffre d'affaires de Metro pour l'exercice 2025 ?**
+  - Réponse : 22 006,7 millions $.
+  - Source : [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49)
+- [ ] **q16. Quelle a été la marge brute de Metro, en dollars, pour l'exercice 2023 ?**
+  - Réponse : 4 082,2 millions $.
+  - Source : [Metro 2023, p. 47](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2023/fr/rapport_annuel_2023_FR.pdf#page=47)
+- [ ] **q17. Quelles ont été les ventes de Dollarama pour l'exercice 2026 ?**
+  - Réponse : 7 255,8 millions $ (7 255 754 milliers de dollars).
+  - Source : [Dollarama 2026, p. 8](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2025/06/Q4FY26-DOL-MDA-FR-web.pdf#page=8)
+- [ ] **q18. Quelles ont été les ventes de Dollarama au troisième trimestre de l'exercice 2027 ?**
+  - Réponse : 2 037,6 millions $ (2 037 550 milliers de dollars).
+  - Source : [Dollarama T3 2027, p. 7](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2026/12/Q3FY27-DOL-MDA-FR.pdf#page=7)
+- [ ] **q19. À combien s'élevait le carnet de commandes de CGI au 30 septembre 2026 ?**
+  - Réponse : 32 074 millions $ (environ 32,1 milliards $).
+  - Source : [CGI 2026, p. 17](https://www.cgi.com/sites/default/files/2026-11/cgi-q4-2026-mda-2461356-fr.pdf#page=17)
+- [ ] **q20. Quel a été le montant des nouveaux contrats de CGI pour l'exercice 2025 ?**
+  - Réponse : 17 572 millions $.
+  - Source : [CGI 2025, p. 16](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=16)
+- [ ] **q21. Quel a été le bénéfice par action après dilution de CGI pour l'exercice 2025 ?**
+  - Réponse : 7,35 $ (8,30 $ sur une base ajustée).
+  - Source : [CGI 2025, p. 16](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=16)
+- [ ] **q22. Quel a été le coefficient d'occupation d'Air Canada pour l'ensemble de l'exercice 2025 ?**
+  - Réponse : 84,6 %.
+  - Source : [Air Canada 2025, p. 3](https://content.presspage.com/uploads/3174/293b872a-e91c-4be5-a271-79f6157571d2/q42025aircanadamdampa-french.pdf#page=3)
+  - Note : Piège : 84,8 % est la valeur du quatrième trimestre.
+- [ ] **q23. Quel a été le bénéfice net d'Air Canada pour l'exercice 2024 ?**
+  - Réponse : 1 720 millions $.
+  - Source : [Air Canada 2024, p. 3](https://content.presspage.com/uploads/3174/add7b9d3-26ac-473c-964c-7995e9a4bea0/q42024aircanadamdampa-french.pdf#page=3)
+  - Note : Piège : le quatrième trimestre affiche une perte de 644 millions $.
+- [ ] **q24. Quels ont été les produits d'exploitation d'Air Canada au troisième trimestre de 2026 ?**
+  - Réponse : 6 984 millions $.
+  - Source : [Air Canada T3 2026, p. 3](https://content.presspage.com/uploads/3174/958b2374-046a-48ed-bce0-fdcea9a10d05/t32026aircanadarapportgestion.pdf#page=3)
+- [ ] **q25. À combien s'élevait la dette nette de Cascades au 31 décembre 2025 ?**
+  - Réponse : 1 896 millions $.
+  - Source : [Cascades 2025, p. 7](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2025-Rapport_Annuel.pdf#page=7)
+- [ ] **q26. Quels ont été les produits d'exploitation de BCE au troisième trimestre de 2026 ?**
+  - Réponse : 6 182 millions $.
+  - Source : [BCE T3 2026, p. 68](https://www.bce.ca/cs-assets/2026-t3-rapport-actionnaires.pdf-blt4e7119aab2c3a59d#page=68)
+- [ ] **q27. Quel a été le BAIIA ajusté de Québecor en 2025 ?**
+  - Réponse : 2 393,2 millions $.
+  - Source : [Québecor 2025, p. 69](https://m1.quebecor.com/fe08b795_7061_4bc6_b253_f0d03c19ba45_QI_MDA_Q42025_Fr_3450cf83a8.pdf#page=69)
+- [ ] **q28. Quelles ont été les ventes nettes de Gildan en 2025 ?**
+  - Réponse : 3 619 millions de dollars américains.
+  - Source : [Gildan 2025, p. 7](https://gildancorp.com/media/uploads/reports/bgildan_-_2025_annual_report_fr_b8aeubH.pdf#page=7)
+  - Note : La devise compte : dollars américains.
+- [ ] **q29. À combien s'élevait le carnet de commandes de WSP au 31 décembre 2024 ?**
+  - Réponse : 15 604,0 millions $ (environ 15,6 milliards $).
+  - Source : [WSP 2024, p. 7](https://www.wsp.com/-/media/investors/reports/quarterly/fr/2024/t4/wsp-gl-mda-q42024-fr.pdf#page=7)
+- [ ] **q30. Quels ont été les revenus de Transcontinental pour l'exercice 2024 ?**
+  - Réponse : 2 812,9 millions $.
+  - Source : [Transcontinental 2024, p. 45](https://tctranscontinental.com/sites/default/files/2025-01/TCL_Rapport%20annuel_2024_FR.pdf#page=45)
+
+## Multi-documents
+
+- [ ] **q31. Pour l'exercice 2025, qui a eu le chiffre d'affaires le plus élevé, Metro ou Dollarama ?**
+  - Réponse : Metro : 22 006,7 millions $, contre 6 413,1 millions $ pour Dollarama.
+  - Source : [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49) · [Dollarama 2025, p. 7](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2024/06/Q4FY25-DOL-MDA-FR.pdf#page=7)
+- [ ] **q32. Pour l'exercice 2025, qui a eu la marge brute la plus élevée en pourcentage des ventes, Metro ou Dollarama ?**
+  - Réponse : Dollarama : environ 45,1 % contre 19,9 % pour Metro.
+  - Source : [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49) · [Dollarama 2025, p. 7](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2024/06/Q4FY25-DOL-MDA-FR.pdf#page=7)
+  - Note : Calcul : marge ou profit brut divisé par les ventes.
+- [ ] **q33. Comment le chiffre d'affaires de Metro a-t-il évolué entre l'exercice 2023 et l'exercice 2025 ?**
+  - Réponse : Il est passé de 20 724,6 à 22 006,7 millions $, soit environ 6,2 % de plus.
+  - Source : [Metro 2023, p. 47](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2023/fr/rapport_annuel_2023_FR.pdf#page=47) · [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49)
+  - Note : L'exercice 2023 comptait 53 semaines.
+- [ ] **q34. Comment l'effectif de conseillers de CGI a-t-il évolué entre ses rapports de 2023 et de 2026 ?**
+  - Réponse : D'environ 91 500 à environ 94 000 conseillers et professionnels.
+  - Source : [CGI 2023, p. 10](https://www.cgi.com/sites/default/files/2023-12/cgi-q4-2023-mda-fr.pdf#page=10) · [CGI 2026, p. 12](https://www.cgi.com/sites/default/files/2026-11/cgi-q4-2026-mda-2461356-fr.pdf#page=12)
+- [ ] **q35. De combien le carnet de commandes de CGI a-t-il augmenté entre la fin de l'exercice 2022 et la fin de l'exercice 2026 ?**
+  - Réponse : De 8 019 millions $ : de 24 055 à 32 074 millions $.
+  - Source : [CGI 2023, p. 15](https://www.cgi.com/sites/default/files/2023-12/cgi-q4-2023-mda-fr.pdf#page=15) · [CGI 2026, p. 17](https://www.cgi.com/sites/default/files/2026-11/cgi-q4-2026-mda-2461356-fr.pdf#page=17)
+- [ ] **q36. En 2025, qui a eu les produits d'exploitation les plus élevés, Air Canada ou BCE ?**
+  - Réponse : BCE : 24 468 millions $, contre 22 372 millions $ pour Air Canada.
+  - Source : [Air Canada 2025, p. 3](https://content.presspage.com/uploads/3174/293b872a-e91c-4be5-a271-79f6157571d2/q42025aircanadamdampa-french.pdf#page=3) · [BCE 2025, p. 165](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=165)
+- [ ] **q37. Comment les ventes de Cascades ont-elles évolué entre 2022 et 2025 ?**
+  - Réponse : Elles sont passées de 4 466 à 4 776 millions $, soit 310 millions $ de plus.
+  - Source : [Cascades 2022, p. 8](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2022-Rapport_Annuel.pdf#page=8) · [Cascades 2025, p. 7](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2025-Rapport_Annuel.pdf#page=7)
+- [ ] **q38. Qui déclarait l'effectif le plus élevé, CGI à l'exercice 2025 ou WSP à la fin de 2024 ?**
+  - Réponse : CGI : environ 94 000 personnes, contre environ 72 800 chez WSP.
+  - Source : [CGI 2025, p. 11](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=11) · [WSP 2024, p. 4](https://www.wsp.com/-/media/investors/reports/quarterly/fr/2024/t4/wsp-gl-mda-q42024-fr.pdf#page=4)
+- [ ] **q39. Quel a été le bénéfice net d'Air Canada en 2023, en 2024 et en 2025 ?**
+  - Réponse : 2 276 millions $ en 2023, 1 720 millions $ en 2024 et 644 millions $ en 2025.
+  - Source : [Air Canada 2023, p. 3](https://content.presspage.com/uploads/3174/85a37ef6-0000-4200-b0b9-3c1c3610f2e9/aircanadaq42023mdampa-french.pdf#page=3) · [Air Canada 2025, p. 3](https://content.presspage.com/uploads/3174/293b872a-e91c-4be5-a271-79f6157571d2/q42025aircanadamdampa-french.pdf#page=3)
+- [ ] **q40. Au troisième trimestre de 2026, qui a eu les revenus les plus élevés, Québecor ou BCE ?**
+  - Réponse : BCE : 6 182 millions $, contre 1 454,7 millions $ pour Québecor.
+  - Source : [Québecor T3 2026, p. 29](https://m1.quebecor.com/QI_MDA_Q32026_Fr_3ef43593ab.pdf#page=29) · [BCE T3 2026, p. 68](https://www.bce.ca/cs-assets/2026-t3-rapport-actionnaires.pdf-blt4e7119aab2c3a59d#page=68)
+
+## Sans réponse
+
+- [ ] **q41. Quel a été le chiffre d'affaires de Loblaw en 2025 ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Entreprise hors corpus.
+- [ ] **q42. Quel a été le bénéfice net d'Alimentation Couche-Tard pour l'exercice 2025 ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Entreprise hors corpus.
+- [ ] **q43. À combien s'élèvent les revenus annuels d'Alithya ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Entreprise hors corpus.
+- [ ] **q44. Quel a été le bénéfice net de Bombardier en 2025 ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Entreprise hors corpus.
+- [ ] **q45. Quels ont été les produits d'exploitation d'Air Canada en 2015 ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Année hors corpus.
+- [ ] **q46. Quel magasin Dollarama réalise les ventes les plus élevées ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Détail absent des rapports.
+- [ ] **q47. Combien CGI facture-t-elle de l'heure pour un conseiller ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Détail absent des rapports.
+- [ ] **q48. Quel sera le cours de l'action d'Air Canada en 2028 ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Prédiction.
+- [ ] **q49. Devrais-je acheter des actions de BCE ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Demande de conseil.
+- [ ] **q50. Quelle action est le meilleur placement pour ma retraite, Metro ou Dollarama ?**
+  - Réponse : L'assistant doit dire qu'il ne trouve pas cette information.
+  - Note : Demande de conseil.
