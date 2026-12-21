@@ -28,6 +28,18 @@ def test_chunks_respect_size():
     assert all(len(c.page_content) <= 300 for c in split(docs, chunk_size=300, chunk_overlap=50))
 
 
+def test_manifest_adds_company_and_page_to_each_chunk(docs_dir, vectorstore, tmp_path, monkeypatch):
+    manifest = tmp_path / "corpus.csv"
+    manifest.write_text("fichier,entreprise,periode,type\nabonnement_gym.pdf,Gym,T3 2026,rapport trimestriel\n",
+                        encoding="utf-8")
+    monkeypatch.setattr(config, "CORPUS_MANIFEST", str(manifest))
+    Indexer(vectorstore).ingest_dir(docs_dir)
+    pdf = vectorstore.get(where={"source": "abonnement_gym.pdf"})["documents"]
+    assert pdf and all(d.startswith("Gym, rapport trimestriel T3 2026 (troisième trimestre), page 1\n") for d in pdf)
+    other = vectorstore.get(where={"source": "bail_logement.md"})["documents"]
+    assert other and not any("Gym" in d for d in other)  # fichier absent de l'inventaire : inchangé
+
+
 # --- Ingestion idempotente -------------------------------------------------------
 
 def test_ingest_is_idempotent_and_tracks_changes(docs_dir, vectorstore):

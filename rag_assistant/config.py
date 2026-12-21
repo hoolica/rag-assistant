@@ -8,7 +8,7 @@ from pathlib import Path
 try:
     from dotenv import load_dotenv
 
-    load_dotenv()
+    load_dotenv(os.getenv("ENV_FILE"))  # ENV_FILE=finance.env choisit un autre profil ; par défaut : .env
 except ImportError:
     pass
 
@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = Path(os.getenv("DOCS_DIR", ROOT / "data" / "docs"))
 CHROMA_DIR = Path(os.getenv("CHROMA_DIR", ROOT / "chroma_db"))
 COLLECTION = os.getenv("COLLECTION", "mes_papiers")
+# Inventaire CSV du corpus (facultatif). S'il est fourni, chaque morceau commence par une ligne de contexte
+# (« Metro, rapport annuel 2025, page 12 ») : un extrait de tableau ne dit souvent ni l'entreprise ni l'année.
+CORPUS_MANIFEST = os.getenv("CORPUS_MANIFEST", "")
 
 # --- Ollama (LLM open source exécuté en local) ------------------------------
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")

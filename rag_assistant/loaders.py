@@ -8,6 +8,7 @@ ensuite redécoupées avec chevauchement.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import re
 from pathlib import Path
@@ -43,17 +44,28 @@ def _markdown_sections(text: str) -> list[tuple[str, str]]:
     return [(t, s) for t, s in sections if s.strip()]
 
 
+def pdf_pages(path: Path) -> list[str]:
+    """Texte de chaque page. pypdfium2 plutôt que pypdf : sur les rapports d'entreprise, pypdf sortait
+    certaines pages en lettres espacées (« N o u s  c o m p t o n s »), introuvables par mots-clés."""
+    import pypdfium2
+
+    pdf = pypdfium2.PdfDocument(path)
+    try:
+        # \x02 et \xad marquent un mot coupé en fin de ligne : on le recolle.
+        return [re.sub(r"[\x02\xad]\s*", "", page.get_textpage().get_text_bounded()).replace("\r\n", "\n")
+                for page in pdf]
+    finally:
+        pdf.close()
+
+
 def load_file(path: Path) -> list[Document]:
     path = Path(path)
     meta = {"source": path.name, "file_hash": file_hash(path)}
     if path.suffix.lower() == ".pdf":
-        from pypdf import PdfReader
-
-        reader = PdfReader(str(path))
         return [
-            Document(page_content=page.extract_text() or "", metadata={**meta, "page": i, "section": f"page {i}"})
-            for i, page in enumerate(reader.pages, start=1)
-            if (page.extract_text() or "").strip()
+            Document(page_content=text, metadata={**meta, "page": i, "section": f"page {i}"})
+            for i, text in enumerate(pdf_pages(path), start=1)
+            if text.strip()
         ]
     text = path.read_text(encoding="utf-8")
     if path.suffix.lower() == ".md":
@@ -70,6 +82,27 @@ def split(docs: list[Document], chunk_size: int | None = None, chunk_overlap: in
     chunks = splitter.split_documents(docs)
     for i, c in enumerate(chunks):
         c.metadata["chunk"] = i
+    return chunks
+
+
+def read_labels(manifest: Path | str) -> dict[str, str]:
+    """Inventaire du corpus → {fichier: « Metro, rapport annuel 2025 »}."""
+    quarters = {"T1": "premier", "T2": "deuxième", "T3": "troisième", "T4": "quatrième"}
+    labels = {}
+    with Path(manifest).open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            label = f"{row['entreprise']}, {row['type']} {row['periode']}"
+            quarter = quarters.get(row["periode"][:2])
+            labels[row["fichier"]] = f"{label} ({quarter} trimestre)" if quarter else label
+    return labels
+
+
+def add_headers(chunks: list[Document], labels: dict[str, str]) -> list[Document]:
+    """Place l'entreprise, le rapport et la page en tête de chaque morceau (après le découpage)."""
+    for c in chunks:
+        if label := labels.get(c.metadata["source"]):
+            page = f", page {c.metadata['page']}" if "page" in c.metadata else ""
+            c.page_content = f"{label}{page}\n{c.page_content}"
     return chunks
 
 
