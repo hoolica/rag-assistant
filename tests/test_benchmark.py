@@ -54,6 +54,7 @@ def test_judging_resumes_and_flags_unreadable_verdicts(tmp_path, monkeypatch):
         return ok
 
     monkeypatch.setattr(b, "judge", fake)
+    monkeypatch.setattr(b, "_unload", lambda *_: None)
     b.judge_file(path)
     m = b.json.loads(path.read_text())["mesures"]
     assert m["verdicts_manquants"] == 1 and m["exactitude"] == [1, 2]
