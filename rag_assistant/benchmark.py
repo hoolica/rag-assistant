@@ -207,9 +207,19 @@ def _save(path: Path, report: dict) -> None:
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _unload(*models: str) -> None:
+    """Libère la mémoire : avec 8 Go, le juge ne se charge pas si les autres modèles y sont encore."""
+    for m in models:
+        body = json.dumps({"model": m, "keep_alive": 0}).encode()
+        route = "embed" if m == config.EMBED_MODEL else "generate"
+        with urllib.request.urlopen(urllib.request.Request(f"{config.OLLAMA_BASE_URL}/api/{route}", body), timeout=60):
+            pass
+
+
 def judge_file(path: Path) -> None:
     """Note les réponses d'un fichier de résultats. Relançable : ne reprend que ce qui n'est pas encore noté."""
     report = json.loads(path.read_text(encoding="utf-8"))
+    _unload(config.LLM_MODEL, config.EMBED_MODEL)
     for r in report["questions"]:
         if r["a_repondu"] and r["categorie"] != "sans réponse" and not r.get("juge"):
             try:
