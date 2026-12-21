@@ -60,8 +60,7 @@ def retrieval_scores(item: dict, ranked: list[tuple[str, int]]) -> dict:
 # --- Juge -----------------------------------------------------------------------
 
 FAITHFUL = """Tu vérifies si une réponse est fidèle à des extraits de rapports d'entreprise.
-Elle est fidèle si CHAQUE chiffre, date et affirmation figure dans les extraits, pour la bonne entreprise et la bonne
-période. Un calcul simple et juste à partir des extraits est accepté. Ne juge pas si la réponse est complète.
+Dans un tableau, les chiffres d'une ligne suivent l'ordre des années ou des périodes de l'en-tête.
 
 EXTRAITS :
 {context}
@@ -69,25 +68,35 @@ EXTRAITS :
 QUESTION : {question}
 RÉPONSE À VÉRIFIER : {answer}
 
-Explique en une phrase, puis donne ton verdict."""
+Procède dans l'ordre :
+1. affirmation : ce que la réponse affirme (entreprise, période, valeur).
+2. preuve : recopie le passage des extraits sur cette entreprise et cette période, avec la valeur qu'il donne.
+   Écris « aucune » s'il n'y en a pas.
+3. fidele : true seulement si la valeur de la réponse est celle de la preuve, pour la même entreprise et la même période.
+   Un arrondi ou un calcul juste est accepté. Une valeur d'une autre année est infidèle.
+   Ne juge pas si la réponse traite bien la question : ce n'est pas demandé ici."""
 
 CORRECT = """Tu compares la réponse d'un assistant à la réponse de référence, qui est la bonne.
-- pertinente : la réponse traite bien la question posée, même si elle se trompe.
-- exacte : elle donne les mêmes informations essentielles que la référence. Un arrondi ou une autre unité équivalente
-  est accepté (7 255,8 millions = 7 255 754 milliers). Un chiffre différent, manquant ou d'une autre période : inexacte.
 
 QUESTION : {question}
 RÉFÉRENCE : {reference}
 RÉPONSE DE L'ASSISTANT : {answer}
 
-Explique en une phrase, puis donne ton verdict."""
+Procède dans l'ordre :
+1. comparaison : compare en une phrase les valeurs essentielles des deux réponses.
+2. pertinente : true si la réponse porte sur le sujet demandé, MÊME si sa valeur est fausse.
+   false si elle parle d'autre chose que ce qui est demandé.
+3. exacte : true si elle donne les mêmes informations essentielles que la référence. Un arrondi correct ou une autre
+   unité est accepté (7 255 754 milliers = 7 255,8 millions = environ 7,3 milliards).
+   false si une valeur essentielle est différente, manquante ou d'une autre période."""
 
 
-def _ask_judge(prompt: str, fields: list[str]) -> dict:
-    schema = {"type": "object", "required": ["explication", *fields],
-              "properties": {"explication": {"type": "string"}, **{f: {"type": "boolean"} for f in fields}}}
+def _ask_judge(prompt: str, notes: list[str], verdicts: list[str]) -> dict:
+    # Le juge écrit ses constats avant son verdict : l'ordre des champs est imposé.
+    schema = {"type": "object", "required": [*notes, *verdicts],
+              "properties": {n: {"type": "string"} for n in notes} | {v: {"type": "boolean"} for v in verdicts}}
     body = {"model": config.JUDGE_MODEL, "prompt": prompt, "stream": False, "format": schema,
-            "options": {"temperature": 0, "seed": 0, "num_ctx": config.LLM_NUM_CTX, "num_predict": 300}}
+            "options": {"temperature": 0, "seed": 0, "num_ctx": config.LLM_NUM_CTX, "num_predict": 600}}
     req = urllib.request.Request(f"{config.OLLAMA_BASE_URL}/api/generate", json.dumps(body).encode())
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.loads(json.load(r)["response"])
@@ -95,11 +104,11 @@ def _ask_judge(prompt: str, fields: list[str]) -> dict:
 
 def judge(row: dict) -> dict:
     a = _ask_judge(FAITHFUL.format(context="\n\n".join(row["extraits"]), question=row["question"],
-                                   answer=row["reponse"]), ["fidele"])
+                                   answer=row["reponse"]), ["affirmation", "preuve"], ["fidele"])
     b = _ask_judge(CORRECT.format(question=row["question"], reference=row["reference"], answer=row["reponse"]),
-                   ["pertinente", "exacte"])
+                   ["comparaison"], ["pertinente", "exacte"])
     return {"fidele": a["fidele"], "pertinente": b["pertinente"], "exacte": b["exacte"],
-            "explications": [a["explication"], b["explication"]]}
+            "constats": [a["affirmation"], a["preuve"], b["comparaison"]]}
 
 
 # --- Exécution --------------------------------------------------------------------
@@ -125,6 +134,7 @@ def summarize(rows: list[dict]) -> dict:
         out["fidelite"] = count(judged, lambda r: r["juge"]["fidele"])
         out["pertinence"] = count(pos, lambda r: r.get("juge") and r["juge"]["pertinente"])
         out["exactitude"] = count(pos, lambda r: r.get("juge") and r["juge"]["exacte"])
+        out["verdicts_manquants"] = sum(r["a_repondu"] and not r.get("juge") for r in pos)
     out["latence_moyenne_ms"] = round(statistics.mean(lat))
     out["latence_p95_ms"] = _p95(lat)
     return out
@@ -183,16 +193,34 @@ def run(letters: list[str]) -> list[Path]:
     stamp = datetime.now()
     # Le juge passe à la fin : deux gros modèles en mémoire en même temps fausseraient les latences.
     for c in letters:
-        for r in rows[c]:
-            if r["a_repondu"] and r["categorie"] != "sans réponse":
-                r["juge"] = judge(r)
         report = {"date": stamp.isoformat(timespec="seconds"), "config": c, "description": CONFIGS[c][1],
                   **environment(vs, CONFIGS[c][0]), "mesures": summarize(rows[c]), "questions": rows[c]}
         path = RESULTS / f"{stamp:%Y%m%d-%H%M%S}_{c}.json"
-        path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"{c} : {path}")
+        _save(path, report)  # avant le juge : s'il plante, les réponses et les latences sont conservées
         paths.append(path)
+    for path in paths:
+        judge_file(path)
     return paths
+
+
+def _save(path: Path, report: dict) -> None:
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def judge_file(path: Path) -> None:
+    """Note les réponses d'un fichier de résultats. Relançable : ne reprend que ce qui n'est pas encore noté."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    for r in report["questions"]:
+        if r["a_repondu"] and r["categorie"] != "sans réponse" and not r.get("juge"):
+            try:
+                r["juge"] = judge(r)
+                r.pop("juge_erreur", None)
+            except (json.JSONDecodeError, KeyError) as e:  # verdict illisible : signalé, jamais deviné
+                r["juge_erreur"] = str(e)
+            _save(path, report)
+    report["mesures"] = summarize(report["questions"])
+    _save(path, report)
+    print(f"{report['config']} : {path}")
 
 
 # --- Tableau ------------------------------------------------------------------------
@@ -241,10 +269,14 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("configs", nargs="*", help="A, B, C, D (toutes par défaut)")
+    j = sub.add_parser("judge", help="reprendre la notation d'un fichier de résultats")
+    j.add_argument("fichier", type=Path)
     sub.add_parser("table")
     args = p.parse_args(argv)
     if args.cmd == "run":
         run(args.configs or list(CONFIGS))
+    elif args.cmd == "judge":
+        judge_file(args.fichier)
     text = table()
     (RESULTS / "comparatif.md").write_text(text, encoding="utf-8")
     print(text)

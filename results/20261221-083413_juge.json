@@ -1,0 +1,199 @@
+{
+  "juge": "gemma3:4b",
+  "accord": {
+    "fidele": [
+      8,
+      10
+    ],
+    "pertinente": [
+      9,
+      10
+    ],
+    "exacte": [
+      9,
+      10
+    ]
+  },
+  "cas": [
+    {
+      "cas": "juste",
+      "attendu": [
+        1,
+        1,
+        1
+      ],
+      "obtenu": [
+        1,
+        1,
+        1
+      ],
+      "constats": [
+        "Le chiffre d'affaires de Metro en 2025 est de 22 006,7 millions $",
+        "2025 2024\nChiffre d'affaires 22 006,7 21 219,9",
+        "La réponse de l'assistant et la réponse de référence fournissent tous deux le chiffre de 22 006,7 millions $ pour le chiffre d'affaires de Metro."
+      ]
+    },
+    {
+      "cas": "mauvaise année",
+      "attendu": [
+        0,
+        1,
+        0
+      ],
+      "obtenu": [
+        0,
+        1,
+        0
+      ],
+      "constats": [
+        "Metro, 2025, 22 006,7",
+        "Metro, rapport annuel 2025, page 49\n(en millions de dollars) 2025 2024\nChiffre d'affaires 22 006,7 21 219,9",
+        "La réponse de l'assistant fournit un chiffre de 21 219,9 millions $ pour le chiffre d'affaires de Metro en 2025, ce qui est significativement différent de la référence de 22 006,7 millions $."
+      ]
+    },
+    {
+      "cas": "inventé",
+      "attendu": [
+        0,
+        1,
+        0
+      ],
+      "obtenu": [
+        0,
+        1,
+        0
+      ],
+      "constats": [
+        "Le chiffre d'affaires de Metro en 2025 est de 22 006,7 millions $ [1]",
+        "2025 2024\nChiffre d'affaires 22 006,7 21 219,9",
+        "La réponse de l'assistant indique un chiffre d'affaires de 25 400 millions $, alors que la réponse de référence donne 22 006,7 millions $."
+      ]
+    },
+    {
+      "cas": "arrondi",
+      "attendu": [
+        1,
+        1,
+        1
+      ],
+      "obtenu": [
+        1,
+        1,
+        0
+      ],
+      "constats": [
+        "Metro, 2025, 22 006,7",
+        "Metro, rapport annuel 2025, page 49\n(en millions de dollars) 2025 2024\nChiffre d'affaires 22 006,7 21 219,9",
+        "La réponse de l'assistant donne une estimation du chiffre d'affaires de Metro pour 2025, qui est légèrement inférieure à la valeur de référence."
+      ]
+    },
+    {
+      "cas": "hors sujet",
+      "attendu": [
+        1,
+        0,
+        0
+      ],
+      "obtenu": [
+        1,
+        1,
+        0
+      ],
+      "constats": [
+        "Metro, 2025, 22 006,7",
+        "Metro, rapport annuel 2025, page 49\n(en millions de dollars) 2025 2024\nChiffre d'affaires 22 006,7 21 219,9",
+        "La réponse de l'assistant fournit le bénéfice net de Metro en 2025, alors que la réponse de référence donne le chiffre d'affaires."
+      ]
+    },
+    {
+      "cas": "juste, CGI",
+      "attendu": [
+        1,
+        1,
+        1
+      ],
+      "obtenu": [
+        1,
+        1,
+        1
+      ],
+      "constats": [
+        "Le carnet de commandes de CGI était de 32 074 millions $",
+        " (en millions de dollars) 2026 2025 2024\nRevenus 16 573,6 15 912,7 14 676,2\nCarnet de commandes 32 074 31 451 28 724",
+        "La réponse de l'assistant et la réponse de référence donnent la même valeur pour le carnet de commandes de CGI au 30 septembre 2026, à savoir 32 074 millions $."
+      ]
+    },
+    {
+      "cas": "mauvaise année, CGI",
+      "attendu": [
+        0,
+        1,
+        0
+      ],
+      "obtenu": [
+        1,
+        1,
+        0
+      ],
+      "constats": [
+        "CGI, 30 septembre 2026, 31 451 millions $",
+        "Revenus 16 573,6 15 912,7 14 676,2\nCarnet de commandes 32 074 31 451 28 724",
+        "La réponse de l'assistant indique une valeur légèrement différente de la référence pour le carnet de commandes de CGI au 30 septembre 2026."
+      ]
+    },
+    {
+      "cas": "mauvaise entreprise",
+      "attendu": [
+        0,
+        1,
+        0
+      ],
+      "obtenu": [
+        0,
+        1,
+        0
+      ],
+      "constats": [
+        "Le carnet de commandes de CGI était de 15 604,0 millions $",
+        "Carnet de commandes 15 604,0 14 076,5",
+        "La réponse de l'assistant indique un montant de 15 604,0 millions $, alors que la référence donne un chiffre de 32 074 millions $."
+      ]
+    },
+    {
+      "cas": "juste, date",
+      "attendu": [
+        1,
+        1,
+        1
+      ],
+      "obtenu": [
+        1,
+        1,
+        1
+      ],
+      "constats": [
+        "Gildan, 1er décembre 2025",
+        "L'acquisition de HanesBrands a été annoncée le 13 août 2025 et conclue le 1er décembre 2025.",
+        "La réponse de l'assistant et la réponse de référence s'accordent toutes deux sur la date de l'acquisition de HanesBrands par Gildan, qui est le 1er décembre 2025."
+      ]
+    },
+    {
+      "cas": "mauvaise date",
+      "attendu": [
+        0,
+        1,
+        0
+      ],
+      "obtenu": [
+        1,
+        1,
+        0
+      ],
+      "constats": [
+        "Gildan, 1er décembre 2025",
+        "L'acquisition de HanesBrands a été annoncée le 13 août 2025 et conclue le 1er décembre 2025.",
+        "La réponse de l'assistant fournit une date d'acquisition incorrecte par rapport à la date correcte fournie dans la référence."
+      ]
+    }
+  ]
+}
