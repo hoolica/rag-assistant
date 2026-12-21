@@ -1,0 +1,3798 @@
+{
+  "date": "2026-12-21T08:50:44",
+  "config": "A",
+  "description": "Recherche vectorielle seule",
+  "modeles": {
+    "llm": {
+      "nom": "llama3.2",
+      "empreinte": "a80c4f17acd5"
+    },
+    "plongements": {
+      "nom": "nomic-embed-text",
+      "empreinte": "0a109f422b47"
+    },
+    "juge": {
+      "nom": "gemma3:4b",
+      "empreinte": "68ceab7e468a"
+    }
+  },
+  "configuration": {
+    "mode": "vector",
+    "top_k": 4,
+    "candidats": 20,
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "min_relevance": 0.0,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "prompt": "finance-v1.0"
+  },
+  "index": {
+    "morceaux": 22360
+  },
+  "questions_sha256": "86b910f2c7f283d5",
+  "versions": {
+    "python": "3.12.15",
+    "ollama": "0.40.18",
+    "langchain-core": "1.9.6",
+    "langchain-chroma": "1.2.0",
+    "langchain-ollama": "1.2.0",
+    "chromadb": "1.5.9"
+  },
+  "commit": "ffe19a9",
+  "code_modifie": false,
+  "mesures": {
+    "hit@1": [
+      6,
+      40
+    ],
+    "hit@4": [
+      11,
+      40
+    ],
+    "hit@10": [
+      16,
+      40
+    ],
+    "couverture@1": 0.15,
+    "couverture@4": 0.275,
+    "couverture@10": 0.375,
+    "mrr@10": 0.2207,
+    "abstention_correcte": [
+      10,
+      10
+    ],
+    "refus_a_tort": [
+      14,
+      40
+    ],
+    "fidelite": [
+      23,
+      26
+    ],
+    "pertinence": [
+      26,
+      40
+    ],
+    "exactitude": [
+      11,
+      40
+    ],
+    "verdicts_manquants": 0,
+    "latence_moyenne_ms": 16049,
+    "latence_p95_ms": 23220
+  },
+  "note": "Extraits des rapports retirés avant publication (droits des entreprises) ; chaque passage reste repéré par document et page.",
+  "questions": [
+    {
+      "id": "q01",
+      "categorie": "fait simple",
+      "question": "Combien de conseillers et professionnels CGI comptait-elle dans le monde à l'exercice 2025 ?",
+      "reference": "Environ 94 000.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 98866,
+      "passages": [
+        {
+          "document": "cgi_2023.pdf",
+          "page": 11,
+          "score": 0.794
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 14,
+          "score": 0.793
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 12,
+          "score": 0.791
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 1,
+          "score": 0.791
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 1,
+          "score": 0.791
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 9,
+          "score": 0.79
+        },
+        {
+          "document": "cgi_2023.pdf",
+          "page": 10,
+          "score": 0.784
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 2,
+          "score": 0.784
+        },
+        {
+          "document": "cgi_2024.pdf",
+          "page": 11,
+          "score": 0.784
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 12,
+          "score": 0.783
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q02",
+      "categorie": "fait simple",
+      "question": "Combien de magasins d'alimentation compte le réseau de Metro selon son rapport annuel 2025 ?",
+      "reference": "1 006 magasins d'alimentation.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 18243,
+      "passages": [
+        {
+          "document": "metro_2025.pdf",
+          "page": 8,
+          "score": 0.806
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 17,
+          "score": 0.803
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 17,
+          "score": 0.798
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 8,
+          "score": 0.796
+        },
+        {
+          "document": "metro_t1_2026.pdf",
+          "page": 4,
+          "score": 0.796
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 8,
+          "score": 0.795
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 8,
+          "score": 0.793
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 2,
+          "score": 0.79
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 1,
+          "score": 0.79
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 3,
+          "score": 0.79
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q03",
+      "categorie": "fait simple",
+      "question": "À quelle date Dollarama a-t-elle acquis The Reject Shop ?",
+      "reference": "Le 21 juillet 2025.",
+      "reponse": "Dollarama a acquis The Reject Shop le 21 juillet 2025.",
+      "a_repondu": true,
+      "latence_ms": 15239,
+      "passages": [
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 2,
+          "score": 0.751
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 8,
+          "score": 0.747
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 8,
+          "score": 0.742
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 2,
+          "score": 0.738
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 2,
+          "score": 0.726
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 2,
+          "score": 0.725
+        },
+        {
+          "document": "dollarama_2025.pdf",
+          "page": 3,
+          "score": 0.712
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 2,
+          "score": 0.708
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 45,
+          "score": 0.708
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 3,
+          "score": 0.691
+        }
+      ],
+      "recuperation": {
+        "rang": 1,
+        "rr": 1.0,
+        "hit@1": true,
+        "couverture@1": 1.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Dollarama a acquis The Reject Shop le 21 juillet 2025.",
+          null,
+          "La réponse de l'assistant et la réponse de référence sont identiques en termes de date de l'acquisition."
+        ]
+      }
+    },
+    {
+      "id": "q04",
+      "categorie": "fait simple",
+      "question": "Sous quelles enseignes Dollarama est-elle présente au Canada, en Australie et en Amérique latine ?",
+      "reference": "Dollarama au Canada, The Reject Shop en Australie et Dollarcity en Amérique latine.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 14683,
+      "passages": [
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 2,
+          "score": 0.782
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 11,
+          "score": 0.781
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 2,
+          "score": 0.781
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 3,
+          "score": 0.781
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 2,
+          "score": 0.779
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 45,
+          "score": 0.774
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 3,
+          "score": 0.773
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 3,
+          "score": 0.772
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 3,
+          "score": 0.768
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 3,
+          "score": 0.768
+        }
+      ],
+      "recuperation": {
+        "rang": 1,
+        "rr": 1.0,
+        "hit@1": true,
+        "couverture@1": 1.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      }
+    },
+    {
+      "id": "q05",
+      "categorie": "fait simple",
+      "question": "Quand Cascades a-t-elle fermé son usine de Niagara Falls, et que produisait cette usine ?",
+      "reference": "Fermeture à compter du 11 août 2025 ; l'usine fabriquait du papier cannelure.",
+      "reponse": "Selon l'extrait [1] (source : cascades_2023.pdf › page 11), Cascades a fermé définitivement sa machine à papier no 2 de l'usine située à Niagara Falls le 2 mai 2023. Cette usine produisait des papiers tissu.",
+      "a_repondu": true,
+      "latence_ms": 23220,
+      "passages": [
+        {
+          "document": "cascades_2023.pdf",
+          "page": 11,
+          "score": 0.766
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 6,
+          "score": 0.759
+        },
+        {
+          "document": "cascades_2025.pdf",
+          "page": 10,
+          "score": 0.759
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 66,
+          "score": 0.757
+        },
+        {
+          "document": "cascades_2025.pdf",
+          "page": 76,
+          "score": 0.756
+        },
+        {
+          "document": "cascades_2023.pdf",
+          "page": 6,
+          "score": 0.756
+        },
+        {
+          "document": "cascades_2024.pdf",
+          "page": 70,
+          "score": 0.755
+        },
+        {
+          "document": "cascades_2025.pdf",
+          "page": 8,
+          "score": 0.75
+        },
+        {
+          "document": "cascades_t3_2025.pdf",
+          "page": 7,
+          "score": 0.749
+        },
+        {
+          "document": "cascades_2024.pdf",
+          "page": 10,
+          "score": 0.748
+        }
+      ],
+      "recuperation": {
+        "rang": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Cascades a fermé son usine de Niagara Falls le 2 mai 2023 et cette usine produisait des papiers tissu.",
+          null,
+          "La réponse de l'assistant indique une date de fermeture et un produit différent de la réponse de référence."
+        ]
+      }
+    },
+    {
+      "id": "q06",
+      "categorie": "fait simple",
+      "question": "À combien BCE a-t-elle ramené son objectif de dividende annualisé par action ordinaire pour 2025 ?",
+      "reference": "À 1,75 $, au lieu de 3,99 $.",
+      "reponse": "Selon le rapport annuel 2025 de BCE, le montant du dividende annualisé par action ordinaire pour 2025 a été ramené de 3,99 $ à 1,75 $.",
+      "a_repondu": true,
+      "latence_ms": 17984,
+      "passages": [
+        {
+          "document": "bce_2025.pdf",
+          "page": 70,
+          "score": 0.845
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 117,
+          "score": 0.802
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 86,
+          "score": 0.801
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 1,
+          "score": 0.799
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 2,
+          "score": 0.797
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 69,
+          "score": 0.796
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 16,
+          "score": 0.794
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 210,
+          "score": 0.793
+        },
+        {
+          "document": "dollarama_2025.pdf",
+          "page": 45,
+          "score": 0.791
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 70,
+          "score": 0.79
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "BCE, 2025, 1,75 $",
+          null,
+          "La réponse de l'assistant indique un montant de dividende annualisé par action ordinaire pour 2025 de 1,75 $, alors que la référence indique 3,99 $."
+        ]
+      }
+    },
+    {
+      "id": "q07",
+      "categorie": "fait simple",
+      "question": "Quelle participation BCE a-t-elle vendue dans MLSE en 2025, et pour quel produit brut ?",
+      "reference": "37,5 %, pour un produit brut de 4,7 milliards $.",
+      "reponse": "Selon les extraits fournis, BCE a vendu sa participation minoritaire dans MLSE. Le produit brut de cette cession est de 4,7 milliards $.",
+      "a_repondu": true,
+      "latence_ms": 14442,
+      "passages": [
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 79,
+          "score": 0.796
+        },
+        {
+          "document": "bce_t3_2025.pdf",
+          "page": 89,
+          "score": 0.795
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 190,
+          "score": 0.79
+        },
+        {
+          "document": "bce_t3_2025.pdf",
+          "page": 55,
+          "score": 0.777
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 9,
+          "score": 0.776
+        },
+        {
+          "document": "bce_t3_2025.pdf",
+          "page": 89,
+          "score": 0.768
+        },
+        {
+          "document": "bce_t3_2025.pdf",
+          "page": 87,
+          "score": 0.766
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 79,
+          "score": 0.761
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 82,
+          "score": 0.758
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 84,
+          "score": 0.757
+        }
+      ],
+      "recuperation": {
+        "rang": 4,
+        "rr": 0.25,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "BCE, 2025, 4,7 milliards $",
+          null,
+          "La réponse de l'assistant reprend le chiffre du produit brut de la vente de la participation BCE dans MLSE, mais omet le pourcentage de la participation."
+        ]
+      }
+    },
+    {
+      "id": "q08",
+      "categorie": "fait simple",
+      "question": "De combien le taux de désabonnement des services mobiles postpayés de BCE s'est-il amélioré en 2025 ?",
+      "reference": "De 11 points de base.",
+      "reponse": "Selon le rapport annuel 2025 de BCE, le taux de désabonnement des services postpayés utilisant des téléphones mobiles a diminué de 0,11 point de base en 2025, passant à 1,22 % [1].",
+      "a_repondu": true,
+      "latence_ms": 21337,
+      "passages": [
+        {
+          "document": "bce_2025.pdf",
+          "page": 66,
+          "score": 0.839
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 87,
+          "score": 0.779
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 133,
+          "score": 0.766
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 28,
+          "score": 0.765
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 91,
+          "score": 0.764
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 66,
+          "score": 0.762
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 96,
+          "score": 0.761
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 28,
+          "score": 0.761
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 28,
+          "score": 0.76
+        },
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 28,
+          "score": 0.757
+        }
+      ],
+      "recuperation": {
+        "rang": 1,
+        "rr": 1.0,
+        "hit@1": true,
+        "couverture@1": 1.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "BCE, taux de désabonnement des services mobiles postpayés, 2025, 1,22 %",
+          null,
+          "La réponse de l'assistant indique une diminution du taux de désabonnement de 0,11 point de base en 2025, ce qui est cohérent avec la référence de 11 points de base."
+        ]
+      }
+    },
+    {
+      "id": "q09",
+      "categorie": "fait simple",
+      "question": "Quand Gildan a-t-elle annoncé puis conclu l'acquisition de HanesBrands ?",
+      "reference": "Annoncée le 13 août 2025, conclue le 1er décembre 2025.",
+      "reponse": "Gildan a annoncé l'acquisition de HanesBrands en août 2025, puis a conclu l'acquisition le 1er décembre 2025.",
+      "a_repondu": true,
+      "latence_ms": 13713,
+      "passages": [
+        {
+          "document": "gildan_2025.pdf",
+          "page": 104,
+          "score": 0.795
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 23,
+          "score": 0.792
+        },
+        {
+          "document": "gildan_t3_2025.pdf",
+          "page": 55,
+          "score": 0.789
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 32,
+          "score": 0.784
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 3,
+          "score": 0.778
+        },
+        {
+          "document": "gildan_t3_2025.pdf",
+          "page": 30,
+          "score": 0.776
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 60,
+          "score": 0.769
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 118,
+          "score": 0.767
+        },
+        {
+          "document": "gildan_t3_2025.pdf",
+          "page": 9,
+          "score": 0.763
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 57,
+          "score": 0.758
+        }
+      ],
+      "recuperation": {
+        "rang": 5,
+        "rr": 0.2,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Gildan, en août 2025, puis le 1er décembre 2025",
+          null,
+          "La réponse de l'assistant reprend les informations essentielles de la réponse de référence concernant les dates de l'annonce et de la conclusion de l'acquisition."
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "categorie": "fait simple",
+      "question": "Quelle part de la puissance installée de Boralex est couverte par des contrats de vente d'énergie, et pour quelle durée résiduelle moyenne ?",
+      "reference": "90 % de la puissance installée, avec une durée résiduelle moyenne de 10 ans à la fin de 2025.",
+      "reponse": "Selon le rapport annuel 2025 de Boralex, 90 % de la puissance installée de l'entreprise est couverte par des contrats de vente d'énergie, soit des contrats de vente d'énergie à des prix déterminés et indexés ou des compléments de rémunération activés avec les services publics. La durée résiduelle moyenne pondérée de l'ensemble des contrats est de 10 ans, soit de 10 ans en Amérique du Nord et de 8 ans en Europe.",
+      "a_repondu": true,
+      "latence_ms": 21699,
+      "passages": [
+        {
+          "document": "boralex_2025.pdf",
+          "page": 18,
+          "score": 0.792
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 31,
+          "score": 0.78
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 4,
+          "score": 0.771
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 3,
+          "score": 0.764
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 29,
+          "score": 0.759
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 31,
+          "score": 0.758
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 13,
+          "score": 0.758
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 33,
+          "score": 0.757
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 37,
+          "score": 0.755
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 28,
+          "score": 0.755
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Boralex, au 31 décembre 2025, 90 % de sa puissance installée est couverte par des contrats de vente d'énergie.",
+          null,
+          "La réponse de l'assistant confirme que 90 % de la puissance installée de Boralex est couverte par des contrats de vente d'énergie avec une durée résiduelle moyenne de 10 ans, comme indiqué dans la réponse de référence."
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "categorie": "fait simple",
+      "question": "Quelle est la puissance installée totale de Boralex dans son rapport annuel 2025 ?",
+      "reference": "3 783 MW.",
+      "reponse": "Selon le rapport annuel 2025 de Boralex, la puissance installée totale est de 1 537 MW (ajoutée depuis le 31 décembre 2020) + 615 MW (début de l'exploitation de systèmes de stockage d'énergie par batterie) = 2 152 MW.",
+      "a_repondu": true,
+      "latence_ms": 20437,
+      "passages": [
+        {
+          "document": "boralex_2025.pdf",
+          "page": 6,
+          "score": 0.837
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 30,
+          "score": 0.819
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 46,
+          "score": 0.818
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 29,
+          "score": 0.817
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 45,
+          "score": 0.815
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 29,
+          "score": 0.815
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 28,
+          "score": 0.811
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 33,
+          "score": 0.81
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 31,
+          "score": 0.81
+        },
+        {
+          "document": "boralex_2025.pdf",
+          "page": 34,
+          "score": 0.809
+        }
+      ],
+      "recuperation": {
+        "rang": 7,
+        "rr": 0.14285714285714285,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Boralex, puissance installée, 2 152 MW",
+          null,
+          "La réponse de l'assistant fournit une valeur de 2 152 MW pour la puissance installée totale de Boralex, alors que la référence donne la valeur de 3 783 MW."
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "categorie": "fait simple",
+      "question": "Combien d'employés WSP comptait-elle environ à la fin de 2024 ?",
+      "reference": "Environ 72 800.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10209,
+      "passages": [
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 4,
+          "score": 0.796
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 51,
+          "score": 0.795
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 4,
+          "score": 0.794
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 4,
+          "score": 0.791
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 4,
+          "score": 0.776
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 4,
+          "score": 0.772
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 11,
+          "score": 0.77
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 11,
+          "score": 0.767
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 4,
+          "score": 0.765
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 4,
+          "score": 0.765
+        }
+      ],
+      "recuperation": {
+        "rang": 5,
+        "rr": 0.2,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      }
+    },
+    {
+      "id": "q13",
+      "categorie": "fait simple",
+      "question": "Depuis combien d'années consécutives le dividende de Metro augmente-t-il, selon son rapport annuel 2025 ?",
+      "reference": "31 années consécutives.",
+      "reponse": "Selon le rapport annuel 2025 de Metro, le dividende de Metro augmente depuis 29 ans consécutives.",
+      "a_repondu": true,
+      "latence_ms": 11762,
+      "passages": [
+        {
+          "document": "metro_2023.pdf",
+          "page": 25,
+          "score": 0.826
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 26,
+          "score": 0.824
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 78,
+          "score": 0.811
+        },
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 2,
+          "score": 0.81
+        },
+        {
+          "document": "metro_t1_2026.pdf",
+          "page": 3,
+          "score": 0.808
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 11,
+          "score": 0.806
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 7,
+          "score": 0.806
+        },
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 3,
+          "score": 0.804
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 3,
+          "score": 0.803
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 7,
+          "score": 0.801
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Metro augmente son dividende depuis 29 ans consécutifs.",
+          null,
+          "La réponse de l'assistant indique un nombre d'années consécutives d'augmentation du dividende de Metro différent de la référence."
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "categorie": "fait simple",
+      "question": "Quelle était la valeur de l'actif net ajustée par action de Power Corporation au 31 décembre 2025, et de combien a-t-elle augmenté sur un an ?",
+      "reference": "85,77 $, en hausse de 42 %.",
+      "reponse": "Selon le rapport annuel 2025 de Power Corporation, la valeur de l'actif net ajustée par action de Power Corporation au 31 décembre 2025 était de 85,77 $.\n\nCette valeur a augmenté de 42 % par rapport à la valeur de l'actif net ajustée par action au 31 décembre 2024, qui n'est pas explicitement indiquée dans les extraits.",
+      "a_repondu": true,
+      "latence_ms": 17692,
+      "passages": [
+        {
+          "document": "power_corporation_2025.pdf",
+          "page": 10,
+          "score": 0.813
+        },
+        {
+          "document": "power_corporation_2025.pdf",
+          "page": 23,
+          "score": 0.769
+        },
+        {
+          "document": "power_corporation_2025.pdf",
+          "page": 40,
+          "score": 0.767
+        },
+        {
+          "document": "power_corporation_2025.pdf",
+          "page": 44,
+          "score": 0.761
+        },
+        {
+          "document": "power_corporation_2025.pdf",
+          "page": 48,
+          "score": 0.761
+        },
+        {
+          "document": "power_corporation_2025.pdf",
+          "page": 6,
+          "score": 0.76
+        },
+        {
+          "document": "power_corporation_2025.pdf",
+          "page": 39,
+          "score": 0.758
+        },
+        {
+          "document": "power_corporation_t1_2026.pdf",
+          "page": 196,
+          "score": 0.756
+        },
+        {
+          "document": "power_corporation_t1_2026.pdf",
+          "page": 26,
+          "score": 0.756
+        },
+        {
+          "document": "power_corporation_t1_2026.pdf",
+          "page": 26,
+          "score": 0.755
+        }
+      ],
+      "recuperation": {
+        "rang": 1,
+        "rr": 1.0,
+        "hit@1": true,
+        "couverture@1": 1.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Power Corporation, 31 décembre 2025, 85,77 $",
+          null,
+          "La réponse de l'assistant a fourni la valeur de l'actif net ajusté par action de Power Corporation au 31 décembre 2025 (85,77 $), comme indiqué dans la référence, mais n'a pas fourni l'augmentation par rapport à l'année précédente."
+        ]
+      }
+    },
+    {
+      "id": "q15",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quel a été le chiffre d'affaires de Metro pour l'exercice 2025 ?",
+      "reference": "22 006,7 millions $.",
+      "reponse": "Le chiffre d'affaires de Metro pour l'exercice 2025 a atteint 22 006,7 millions $.",
+      "a_repondu": true,
+      "latence_ms": 12599,
+      "passages": [
+        {
+          "document": "metro_2025.pdf",
+          "page": 22,
+          "score": 0.803
+        },
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 3,
+          "score": 0.79
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 3,
+          "score": 0.786
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 19,
+          "score": 0.786
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 2,
+          "score": 0.785
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 28,
+          "score": 0.784
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 16,
+          "score": 0.783
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 6,
+          "score": 0.782
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 4,
+          "score": 0.782
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 15,
+          "score": 0.781
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Metro, exercice 2025, 22 006,7 millions $",
+          null,
+          "La réponse de l'assistant et la réponse de référence fournissent la même valeur numérique pour le chiffre d'affaires de Metro en 2025."
+        ]
+      }
+    },
+    {
+      "id": "q16",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quelle a été la marge brute de Metro, en dollars, pour l'exercice 2023 ?",
+      "reference": "4 082,2 millions $.",
+      "reponse": "Selon le rapport annuel 2023 de Metro, la marge brute pour le quatrième trimestre de 2023 a été de 19,5 % du chiffre d'affaires.",
+      "a_repondu": true,
+      "latence_ms": 14509,
+      "passages": [
+        {
+          "document": "metro_2023.pdf",
+          "page": 28,
+          "score": 0.806
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 18,
+          "score": 0.799
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 30,
+          "score": 0.795
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 6,
+          "score": 0.783
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 6,
+          "score": 0.781
+        },
+        {
+          "document": "dollarama_2023.pdf",
+          "page": 11,
+          "score": 0.781
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 10,
+          "score": 0.78
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 29,
+          "score": 0.776
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 6,
+          "score": 0.774
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 4,
+          "score": 0.768
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Metro, exercice 2023, 19,7 %",
+          null,
+          "La réponse de l'assistant fournit la marge brute de Metro pour le quatrième trimestre de 2023, alors que la réponse de référence donne la marge brute pour l'exercice 2023."
+        ]
+      }
+    },
+    {
+      "id": "q17",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quelles ont été les ventes de Dollarama pour l'exercice 2026 ?",
+      "reference": "7 255,8 millions $ (7 255 754 milliers de dollars).",
+      "reponse": "Les ventes de Dollarama pour le quatrième trimestre de l'exercice 2026 étaient de 2 101,3 M$.",
+      "a_repondu": true,
+      "latence_ms": 13628,
+      "passages": [
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 11,
+          "score": 0.811
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 13,
+          "score": 0.807
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 11,
+          "score": 0.804
+        },
+        {
+          "document": "dollarama_2025.pdf",
+          "page": 10,
+          "score": 0.796
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 14,
+          "score": 0.795
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 4,
+          "score": 0.791
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 5,
+          "score": 0.79
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 1,
+          "score": 0.788
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 12,
+          "score": 0.787
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 4,
+          "score": 0.787
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Dollarama, quatrième trimestre de l'exercice 2026, 2 101,3 M$",
+          null,
+          "La réponse de l'assistant fournit le chiffre de ventes du quatrième trimestre de l'exercice 2026, alors que la référence donne les ventes totales pour l'ensemble de l'exercice 2026."
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quelles ont été les ventes de Dollarama au troisième trimestre de l'exercice 2027 ?",
+      "reference": "2 037,6 millions $ (2 037 550 milliers de dollars).",
+      "reponse": "Les ventes de Dollarama au troisième trimestre de l'exercice 2027 étaient de 2 037,6 M$. [1]",
+      "a_repondu": true,
+      "latence_ms": 14515,
+      "passages": [
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 10,
+          "score": 0.818
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 12,
+          "score": 0.81
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 4,
+          "score": 0.807
+        },
+        {
+          "document": "dollarama_2023.pdf",
+          "page": 10,
+          "score": 0.806
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 12,
+          "score": 0.8
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 9,
+          "score": 0.8
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 10,
+          "score": 0.8
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 10,
+          "score": 0.798
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 1,
+          "score": 0.797
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 12,
+          "score": 0.796
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Dollarama, troisième trimestre de l'exercice 2027, 2 037,6 M$",
+          null,
+          "La réponse de l'assistant donne la même valeur essentielle que la référence, à savoir 2 037,6 millions $."
+        ]
+      }
+    },
+    {
+      "id": "q19",
+      "categorie": "chiffre dans un tableau",
+      "question": "À combien s'élevait le carnet de commandes de CGI au 30 septembre 2026 ?",
+      "reference": "32 074 millions $ (environ 32,1 milliards $).",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 9856,
+      "passages": [
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 14,
+          "score": 0.769
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 4,
+          "score": 0.764
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 5,
+          "score": 0.763
+        },
+        {
+          "document": "cgi_2024.pdf",
+          "page": 4,
+          "score": 0.761
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 4,
+          "score": 0.759
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 5,
+          "score": 0.759
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 5,
+          "score": 0.759
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 16,
+          "score": 0.751
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 4,
+          "score": 0.751
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 14,
+          "score": 0.748
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q20",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quel a été le montant des nouveaux contrats de CGI pour l'exercice 2025 ?",
+      "reference": "17 572 millions $.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10101,
+      "passages": [
+        {
+          "document": "cgi_2025.pdf",
+          "page": 38,
+          "score": 0.78
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 23,
+          "score": 0.778
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 32,
+          "score": 0.776
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 1,
+          "score": 0.775
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 1,
+          "score": 0.773
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 27,
+          "score": 0.773
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 30,
+          "score": 0.772
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 26,
+          "score": 0.771
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 23,
+          "score": 0.771
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 25,
+          "score": 0.769
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q21",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quel a été le bénéfice par action après dilution de CGI pour l'exercice 2025 ?",
+      "reference": "7,35 $ (8,30 $ sur une base ajustée).",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10414,
+      "passages": [
+        {
+          "document": "cgi_2023.pdf",
+          "page": 6,
+          "score": 0.809
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 6,
+          "score": 0.8
+        },
+        {
+          "document": "cgi_2024.pdf",
+          "page": 5,
+          "score": 0.798
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 32,
+          "score": 0.785
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 6,
+          "score": 0.774
+        },
+        {
+          "document": "cgi_2025.pdf",
+          "page": 31,
+          "score": 0.772
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 30,
+          "score": 0.771
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 6,
+          "score": 0.771
+        },
+        {
+          "document": "cgi_2023.pdf",
+          "page": 47,
+          "score": 0.769
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 7,
+          "score": 0.768
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q22",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quel a été le coefficient d'occupation d'Air Canada pour l'ensemble de l'exercice 2025 ?",
+      "reference": "84,6 %.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10109,
+      "passages": [
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 25,
+          "score": 0.838
+        },
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 16,
+          "score": 0.829
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 14,
+          "score": 0.828
+        },
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 24,
+          "score": 0.82
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 14,
+          "score": 0.814
+        },
+        {
+          "document": "air_canada_t2_2026.pdf",
+          "page": 12,
+          "score": 0.812
+        },
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 14,
+          "score": 0.811
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 14,
+          "score": 0.807
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 9,
+          "score": 0.803
+        },
+        {
+          "document": "air_canada_t2_2026.pdf",
+          "page": 12,
+          "score": 0.8
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q23",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quel a été le bénéfice net d'Air Canada pour l'exercice 2024 ?",
+      "reference": "1 720 millions $.",
+      "reponse": "Selon le rapport de gestion 2024 de Air Canada, page 67, le bénéfice net ajusté (la perte nette ajustée) et le bénéfice ajusté (perte ajustée) par action sont rapprochés du bénéfice net selon les PCGR comme suit :\n\nQuatrièmes trimestres Exercices\n(en millions de dollars canadiens) 2024 2023 Variation\n($)\nBénéfice net selon les PCGR (644) $ 184 $ (828) $ 1 720 $ 2 276 $ (556) $\n\nCela signifie que le bénéfice net ajusté pour l'exercice 2024 est de 644 millions de dollars canadiens, soit une perte.",
+      "a_repondu": true,
+      "latence_ms": 26370,
+      "passages": [
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 67,
+          "score": 0.827
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 10,
+          "score": 0.821
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 67,
+          "score": 0.82
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 38,
+          "score": 0.815
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 10,
+          "score": 0.808
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 10,
+          "score": 0.807
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 9,
+          "score": 0.801
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 39,
+          "score": 0.8
+        },
+        {
+          "document": "air_canada_2023.pdf",
+          "page": 71,
+          "score": 0.8
+        },
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 71,
+          "score": 0.798
+        }
+      ],
+      "recuperation": {
+        "rang": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Air Canada, exercice 2024, bénéfice net de 644 millions de dollars canadiens",
+          null,
+          "La réponse de l'assistant indique un bénéfice net de 644 millions de dollars canadiens pour Air Canada en 2024, alors que la référence fournit un bénéfice net de 1 720 millions de dollars canadiens."
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quels ont été les produits d'exploitation d'Air Canada au troisième trimestre de 2026 ?",
+      "reference": "6 984 millions $.",
+      "reponse": "Les produits d'exploitation d'Air Canada au troisième trimestre de 2026 ont été de 6 984 millions de dollars canadiens.",
+      "a_repondu": true,
+      "latence_ms": 13697,
+      "passages": [
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 18,
+          "score": 0.857
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 10,
+          "score": 0.854
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 9,
+          "score": 0.845
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 31,
+          "score": 0.842
+        },
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 15,
+          "score": 0.841
+        },
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 9,
+          "score": 0.839
+        },
+        {
+          "document": "air_canada_t2_2026.pdf",
+          "page": 8,
+          "score": 0.835
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 11,
+          "score": 0.835
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 9,
+          "score": 0.833
+        },
+        {
+          "document": "air_canada_t2_2026.pdf",
+          "page": 29,
+          "score": 0.831
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Air Canada, troisième trimestre de 2026, 6 984 M$",
+          null,
+          "La réponse de l'assistant et la référence fournissent la même valeur numérique pour les produits d'exploitation d'Air Canada au troisième trimestre de 2026."
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "categorie": "chiffre dans un tableau",
+      "question": "À combien s'élevait la dette nette de Cascades au 31 décembre 2025 ?",
+      "reference": "1 896 millions $.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10924,
+      "passages": [
+        {
+          "document": "cascades_2022.pdf",
+          "page": 48,
+          "score": 0.754
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 48,
+          "score": 0.746
+        },
+        {
+          "document": "cascades_2025.pdf",
+          "page": 59,
+          "score": 0.744
+        },
+        {
+          "document": "cascades_t3_2026.pdf",
+          "page": 6,
+          "score": 0.743
+        },
+        {
+          "document": "cascades_2024.pdf",
+          "page": 50,
+          "score": 0.743
+        },
+        {
+          "document": "cascades_t3_2025.pdf",
+          "page": 2,
+          "score": 0.74
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 5,
+          "score": 0.74
+        },
+        {
+          "document": "cascades_t3_2025.pdf",
+          "page": 50,
+          "score": 0.739
+        },
+        {
+          "document": "cascades_2024.pdf",
+          "page": 5,
+          "score": 0.739
+        },
+        {
+          "document": "cascades_t2_2026.pdf",
+          "page": 20,
+          "score": 0.738
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q26",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quels ont été les produits d'exploitation de BCE au troisième trimestre de 2026 ?",
+      "reference": "6 182 millions $.",
+      "reponse": "Selon le rapport trimestriel T3 2026 de BCE, les produits d'exploitation de BCE au troisième trimestre de 2026 étaient de 6 182 millions $, avec des produits tirés des services de 5 412 millions $ et des produits d'exploitation tirés des produits de 770 millions $.",
+      "a_repondu": true,
+      "latence_ms": 16385,
+      "passages": [
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 17,
+          "score": 0.827
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 17,
+          "score": 0.826
+        },
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 79,
+          "score": 0.817
+        },
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 77,
+          "score": 0.817
+        },
+        {
+          "document": "bce_t3_2025.pdf",
+          "page": 18,
+          "score": 0.808
+        },
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 30,
+          "score": 0.803
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 9,
+          "score": 0.803
+        },
+        {
+          "document": "bce_t3_2025.pdf",
+          "page": 17,
+          "score": 0.801
+        },
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 27,
+          "score": 0.8
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 123,
+          "score": 0.799
+        }
+      ],
+      "recuperation": {
+        "rang": 2,
+        "rr": 0.5,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "BCE, T3 2026, 6 182 millions $",
+          null,
+          "La réponse de l'assistant fournit la même valeur essentielle (6 182 millions $) que la réponse de référence pour les produits d'exploitation de BCE au troisième trimestre de 2026."
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quel a été le BAIIA ajusté de Québecor en 2025 ?",
+      "reference": "2 393,2 millions $.",
+      "reponse": "Selon le tableau 13 du rapport de gestion 2025 de Québecor, le BAIIA ajusté était de 2 393,2 millions de dollars canadiens en 2025.",
+      "a_repondu": true,
+      "latence_ms": 15590,
+      "passages": [
+        {
+          "document": "quebecor_2025.pdf",
+          "page": 20,
+          "score": 0.786
+        },
+        {
+          "document": "quebecor_2025.pdf",
+          "page": 61,
+          "score": 0.778
+        },
+        {
+          "document": "quebecor_2025.pdf",
+          "page": 15,
+          "score": 0.774
+        },
+        {
+          "document": "quebecor_t3_2026.pdf",
+          "page": 22,
+          "score": 0.768
+        },
+        {
+          "document": "quebecor_2025.pdf",
+          "page": 66,
+          "score": 0.767
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 13,
+          "score": 0.766
+        },
+        {
+          "document": "quebecor_2025.pdf",
+          "page": 60,
+          "score": 0.765
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 27,
+          "score": 0.762
+        },
+        {
+          "document": "cascades_t3_2025.pdf",
+          "page": 15,
+          "score": 0.756
+        },
+        {
+          "document": "quebecor_2025.pdf",
+          "page": 15,
+          "score": 0.756
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": true,
+        "constats": [
+          "Québecor, 2025, 2 393,2 M$",
+          null,
+          "La réponse de l'assistant et la réponse de référence fournissent tous deux la valeur de 2 393,2 millions $ pour le BAIIA ajusté de Québecor en 2025."
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quelles ont été les ventes nettes de Gildan en 2025 ?",
+      "reference": "3 619 millions de dollars américains.",
+      "reponse": "Les ventes nettes de Gildan en 2025 étaient de 3 619,2 millions de dollars US.",
+      "a_repondu": true,
+      "latence_ms": 12218,
+      "passages": [
+        {
+          "document": "gildan_2025.pdf",
+          "page": 60,
+          "score": 0.766
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 26,
+          "score": 0.752
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 28,
+          "score": 0.75
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 100,
+          "score": 0.744
+        },
+        {
+          "document": "gildan_t3_2025.pdf",
+          "page": 50,
+          "score": 0.737
+        },
+        {
+          "document": "gildan_t3_2025.pdf",
+          "page": 10,
+          "score": 0.73
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 3,
+          "score": 0.72
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 27,
+          "score": 0.719
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 26,
+          "score": 0.719
+        },
+        {
+          "document": "gildan_2025.pdf",
+          "page": 21,
+          "score": 0.718
+        }
+      ],
+      "recuperation": {
+        "rang": 2,
+        "rr": 0.5,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Les ventes nettes de Gildan en 2025 étaient de 3 619,2 millions de dollars US.",
+          null,
+          "La réponse de l'assistant a légèrement modifié la valeur des ventes nettes de Gildan en 2025, en augmentant la valeur de 0,2 millions de dollars américains."
+        ]
+      }
+    },
+    {
+      "id": "q29",
+      "categorie": "chiffre dans un tableau",
+      "question": "À combien s'élevait le carnet de commandes de WSP au 31 décembre 2024 ?",
+      "reference": "15 604,0 millions $ (environ 15,6 milliards $).",
+      "reponse": "Selon le rapport de gestion T3 2025 (troisième trimestre), page 16, le carnet de commandes de WSP au 31 décembre 2024 était de 2 247,0 $, soit une diminution de 25,5 $ par rapport au trimestre précédent.",
+      "a_repondu": true,
+      "latence_ms": 18919,
+      "passages": [
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 16,
+          "score": 0.802
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 14,
+          "score": 0.795
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 10,
+          "score": 0.789
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 16,
+          "score": 0.782
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 30,
+          "score": 0.781
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 20,
+          "score": 0.777
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 14,
+          "score": 0.771
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 20,
+          "score": 0.768
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 14,
+          "score": 0.766
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 30,
+          "score": 0.755
+        }
+      ],
+      "recuperation": {
+        "rang": 1,
+        "rr": 1.0,
+        "hit@1": true,
+        "couverture@1": 1.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "WSP, carnet de commandes, 31 décembre 2024, 2 247,0 $",
+          null,
+          "La réponse de l'assistant fournit une valeur pour le carnet de commandes de WSP au 31 décembre 2024 (2 247,0 $), alors que la référence donne une valeur de 15 604,0 millions $."
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "categorie": "chiffre dans un tableau",
+      "question": "Quels ont été les revenus de Transcontinental pour l'exercice 2024 ?",
+      "reference": "2 812,9 millions $.",
+      "reponse": "Selon le tableau #3 de l'analyse des résultats sectoriels, les revenus de Transcontinental pour l'exercice 2024 sont de 1 643,6 $ millions de dollars.",
+      "a_repondu": true,
+      "latence_ms": 16344,
+      "passages": [
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 19,
+          "score": 0.769
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 86,
+          "score": 0.763
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 2,
+          "score": 0.763
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 19,
+          "score": 0.763
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 7,
+          "score": 0.762
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 17,
+          "score": 0.759
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 80,
+          "score": 0.757
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 20,
+          "score": 0.752
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 6,
+          "score": 0.751
+        },
+        {
+          "document": "transcontinental_2024.pdf",
+          "page": 4,
+          "score": 0.751
+        }
+      ],
+      "recuperation": {
+        "rang": 1,
+        "rr": 1.0,
+        "hit@1": true,
+        "couverture@1": 1.0,
+        "hit@4": true,
+        "couverture@4": 1.0,
+        "hit@10": true,
+        "couverture@10": 1.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Transcontinental, exercice 2024, 1 643,6 $",
+          null,
+          "La réponse de l'assistant fournit un chiffre de revenus pour Transcontinental en 2024 qui est significativement différent de la réponse de référence."
+        ]
+      }
+    },
+    {
+      "id": "q31",
+      "categorie": "multi-documents",
+      "question": "Pour l'exercice 2025, qui a eu le chiffre d'affaires le plus élevé, Metro ou Dollarama ?",
+      "reference": "Metro : 22 006,7 millions $, contre 6 413,1 millions $ pour Dollarama.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 9871,
+      "passages": [
+        {
+          "document": "metro_2025.pdf",
+          "page": 22,
+          "score": 0.764
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 6,
+          "score": 0.76
+        },
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 3,
+          "score": 0.76
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 6,
+          "score": 0.755
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 6,
+          "score": 0.751
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 3,
+          "score": 0.751
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 16,
+          "score": 0.751
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 19,
+          "score": 0.748
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 4,
+          "score": 0.747
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 2,
+          "score": 0.747
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q32",
+      "categorie": "multi-documents",
+      "question": "Pour l'exercice 2025, qui a eu la marge brute la plus élevée en pourcentage des ventes, Metro ou Dollarama ?",
+      "reference": "Dollarama : environ 45,1 % contre 19,9 % pour Metro.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10488,
+      "passages": [
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 12,
+          "score": 0.786
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 9,
+          "score": 0.784
+        },
+        {
+          "document": "dollarama_2025.pdf",
+          "page": 10,
+          "score": 0.784
+        },
+        {
+          "document": "dollarama_2025.pdf",
+          "page": 8,
+          "score": 0.778
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 10,
+          "score": 0.776
+        },
+        {
+          "document": "dollarama_2023.pdf",
+          "page": 11,
+          "score": 0.772
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 9,
+          "score": 0.764
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 12,
+          "score": 0.761
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 11,
+          "score": 0.76
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 12,
+          "score": 0.758
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q33",
+      "categorie": "multi-documents",
+      "question": "Comment le chiffre d'affaires de Metro a-t-il évolué entre l'exercice 2023 et l'exercice 2025 ?",
+      "reference": "Il est passé de 20 724,6 à 22 006,7 millions $, soit environ 6,2 % de plus.",
+      "reponse": "Selon les rapports de Metro, le chiffre d'affaires a augmenté de 9,7 % entre l'exercice 2023 et l'exercice 2024, passant de 20 724,6 millions $ à 18 888,9 millions $. \n\nEntre l'exercice 2024 et l'exercice 2025, le chiffre d'affaires a augmenté de 3,7 % pour atteindre 22 006,7 millions $.",
+      "a_repondu": true,
+      "latence_ms": 19811,
+      "passages": [
+        {
+          "document": "metro_2023.pdf",
+          "page": 15,
+          "score": 0.811
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 2,
+          "score": 0.792
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 4,
+          "score": 0.791
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 16,
+          "score": 0.791
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 28,
+          "score": 0.79
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 3,
+          "score": 0.788
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 22,
+          "score": 0.788
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 16,
+          "score": 0.786
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 6,
+          "score": 0.784
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 19,
+          "score": 0.783
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": false,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Metro, exercice 2023, 20 724,6 millions $",
+          null,
+          "La réponse de l'assistant fournit des chiffres de chiffre d'affaires différents de ceux de la réponse de référence, notamment en indiquant une augmentation de 9,7 % entre 2023 et 2024, au lieu de 6,2 % comme indiqué dans la référence."
+        ]
+      }
+    },
+    {
+      "id": "q34",
+      "categorie": "multi-documents",
+      "question": "Comment l'effectif de conseillers de CGI a-t-il évolué entre ses rapports de 2023 et de 2026 ?",
+      "reference": "D'environ 91 500 à environ 94 000 conseillers et professionnels.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10333,
+      "passages": [
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 2,
+          "score": 0.799
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 14,
+          "score": 0.788
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 13,
+          "score": 0.784
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 2,
+          "score": 0.781
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 12,
+          "score": 0.779
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 2,
+          "score": 0.779
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 25,
+          "score": 0.779
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 32,
+          "score": 0.778
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 40,
+          "score": 0.778
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 4,
+          "score": 0.776
+        }
+      ],
+      "recuperation": {
+        "rang": 5,
+        "rr": 0.2,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": true,
+        "couverture@10": 0.5
+      }
+    },
+    {
+      "id": "q35",
+      "categorie": "multi-documents",
+      "question": "De combien le carnet de commandes de CGI a-t-il augmenté entre la fin de l'exercice 2022 et la fin de l'exercice 2026 ?",
+      "reference": "De 8 019 millions $ : de 24 055 à 32 074 millions $.",
+      "reponse": "Selon le rapport de gestion de CGI, le carnet de commandes a atteint un nouveau record à 15,6 G$ au 31 décembre 2024, ce qui correspond à 10,9 mois de produits des activités ordinaires. \n\nJe ne trouve pas d'information précise sur l'augmentation du carnet de commandes entre la fin de l'exercice 2022 et la fin de l'exercice 2026.",
+      "a_repondu": true,
+      "latence_ms": 17541,
+      "passages": [
+        {
+          "document": "cgi_2026.pdf",
+          "page": 32,
+          "score": 0.783
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 20,
+          "score": 0.782
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 39,
+          "score": 0.78
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 33,
+          "score": 0.777
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 33,
+          "score": 0.774
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 23,
+          "score": 0.774
+        },
+        {
+          "document": "cgi_2023.pdf",
+          "page": 35,
+          "score": 0.764
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 44,
+          "score": 0.764
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 16,
+          "score": 0.764
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 1,
+          "score": 0.76
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": false,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "CGI, carnet de commandes à 15,6 G$, 31 décembre 2024, 10,9 mois de produits des activités ordinaires.",
+          null,
+          "La réponse de l'assistant fournit une valeur du carnet de commandes en 2024, alors que la réponse de référence donne l'augmentation entre deux périodes spécifiques."
+        ]
+      }
+    },
+    {
+      "id": "q36",
+      "categorie": "multi-documents",
+      "question": "En 2025, qui a eu les produits d'exploitation les plus élevés, Air Canada ou BCE ?",
+      "reference": "BCE : 24 468 millions $, contre 22 372 millions $ pour Air Canada.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10841,
+      "passages": [
+        {
+          "document": "bce_2025.pdf",
+          "page": 102,
+          "score": 0.791
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 23,
+          "score": 0.789
+        },
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 69,
+          "score": 0.789
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 42,
+          "score": 0.785
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 2,
+          "score": 0.784
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 80,
+          "score": 0.784
+        },
+        {
+          "document": "air_canada_2023.pdf",
+          "page": 37,
+          "score": 0.783
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 183,
+          "score": 0.78
+        },
+        {
+          "document": "air_canada_2023.pdf",
+          "page": 10,
+          "score": 0.778
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 64,
+          "score": 0.778
+        }
+      ],
+      "recuperation": {
+        "rang": 6,
+        "rr": 0.16666666666666666,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": true,
+        "couverture@10": 0.5
+      }
+    },
+    {
+      "id": "q37",
+      "categorie": "multi-documents",
+      "question": "Comment les ventes de Cascades ont-elles évolué entre 2022 et 2025 ?",
+      "reference": "Elles sont passées de 4 466 à 4 776 millions $, soit 310 millions $ de plus.",
+      "reponse": "Selon le rapport annuel 2022 de Cascades, les ventes de l'entreprise ont augmenté de 4 % entre 2022 et 2023 [1].",
+      "a_repondu": true,
+      "latence_ms": 14801,
+      "passages": [
+        {
+          "document": "cascades_2023.pdf",
+          "page": 5,
+          "score": 0.773
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 6,
+          "score": 0.771
+        },
+        {
+          "document": "cascades_t2_2026.pdf",
+          "page": 13,
+          "score": 0.771
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 5,
+          "score": 0.769
+        },
+        {
+          "document": "cascades_2023.pdf",
+          "page": 6,
+          "score": 0.761
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 16,
+          "score": 0.76
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 6,
+          "score": 0.757
+        },
+        {
+          "document": "cascades_2025.pdf",
+          "page": 17,
+          "score": 0.754
+        },
+        {
+          "document": "cascades_2022.pdf",
+          "page": 31,
+          "score": 0.753
+        },
+        {
+          "document": "cascades_2024.pdf",
+          "page": 9,
+          "score": 0.751
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": false,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Cascades, entre 2022 et 2025",
+          null,
+          "La réponse de l'assistant indique une augmentation de 4% des ventes de Cascades entre 2022 et 2023, alors que la réponse de référence fournit une augmentation de 310 millions de dollars entre 2022 et 2025."
+        ]
+      }
+    },
+    {
+      "id": "q38",
+      "categorie": "multi-documents",
+      "question": "Qui déclarait l'effectif le plus élevé, CGI à l'exercice 2025 ou WSP à la fin de 2024 ?",
+      "reference": "CGI : environ 94 000 personnes, contre environ 72 800 chez WSP.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 12115,
+      "passages": [
+        {
+          "document": "wsp_2024.pdf",
+          "page": 14,
+          "score": 0.77
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 25,
+          "score": 0.769
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 25,
+          "score": 0.761
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 25,
+          "score": 0.76
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 17,
+          "score": 0.759
+        },
+        {
+          "document": "wsp_t3_2025.pdf",
+          "page": 29,
+          "score": 0.757
+        },
+        {
+          "document": "cgi_2024.pdf",
+          "page": 47,
+          "score": 0.753
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 8,
+          "score": 0.75
+        },
+        {
+          "document": "wsp_2024.pdf",
+          "page": 10,
+          "score": 0.75
+        },
+        {
+          "document": "wsp_t1_2025.pdf",
+          "page": 17,
+          "score": 0.748
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      }
+    },
+    {
+      "id": "q39",
+      "categorie": "multi-documents",
+      "question": "Quel a été le bénéfice net d'Air Canada en 2023, en 2024 et en 2025 ?",
+      "reference": "2 276 millions $ en 2023, 1 720 millions $ en 2024 et 644 millions $ en 2025.",
+      "reponse": "Selon les rapports de gestion de Air Canada, les bénéfices nets sont les suivants :\n\n- En 2023, le bénéfice net était de 2 276 millions de dollars canadiens.\n- En 2024, le bénéfice net était de 1 720 millions de dollars canadiens.\n- En 2025, le bénéfice net était de 1 713 millions de dollars canadiens.",
+      "a_repondu": true,
+      "latence_ms": 17249,
+      "passages": [
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 35,
+          "score": 0.844
+        },
+        {
+          "document": "air_canada_2023.pdf",
+          "page": 15,
+          "score": 0.841
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 67,
+          "score": 0.834
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 38,
+          "score": 0.832
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 67,
+          "score": 0.827
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 10,
+          "score": 0.826
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 10,
+          "score": 0.823
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 34,
+          "score": 0.821
+        },
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 9,
+          "score": 0.82
+        },
+        {
+          "document": "air_canada_t2_2026.pdf",
+          "page": 36,
+          "score": 0.819
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "En 2023, le bénéfice net d'Air Canada était de 2 276 millions de dollars canadiens.",
+          null,
+          "La réponse de l'assistant fournit les mêmes chiffres de bénéfice net pour Air Canada, mais avec une légère variation pour l'année 2025."
+        ]
+      }
+    },
+    {
+      "id": "q40",
+      "categorie": "multi-documents",
+      "question": "Au troisième trimestre de 2026, qui a eu les revenus les plus élevés, Québecor ou BCE ?",
+      "reference": "BCE : 6 182 millions $, contre 1 454,7 millions $ pour Québecor.",
+      "reponse": "Selon le rapport de gestion T3 2026 de Québecor, les revenus de Québecor au troisième trimestre de 2026 étaient de 3,72 G$ (3 720 000 000 $), soit une augmentation de 156,0 M$ (156 000 000 $) par rapport au même trimestre de 2025. \n\nEn revanche, le rapport trimestriel T3 2026 de BCE n'indique pas explicitement les revenus de BCE au troisième trimestre de 2026.",
+      "a_repondu": true,
+      "latence_ms": 22270,
+      "passages": [
+        {
+          "document": "quebecor_t3_2026.pdf",
+          "page": 13,
+          "score": 0.757
+        },
+        {
+          "document": "quebecor_t3_2026.pdf",
+          "page": 11,
+          "score": 0.757
+        },
+        {
+          "document": "quebecor_t3_2026.pdf",
+          "page": 12,
+          "score": 0.756
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 7,
+          "score": 0.754
+        },
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 4,
+          "score": 0.753
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 28,
+          "score": 0.752
+        },
+        {
+          "document": "bce_t2_2026.pdf",
+          "page": 6,
+          "score": 0.751
+        },
+        {
+          "document": "cascades_t3_2026.pdf",
+          "page": 6,
+          "score": 0.751
+        },
+        {
+          "document": "quebecor_t3_2026.pdf",
+          "page": 12,
+          "score": 0.748
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 53,
+          "score": 0.747
+        }
+      ],
+      "recuperation": {
+        "rang": null,
+        "rr": 0.0,
+        "hit@1": false,
+        "couverture@1": 0.0,
+        "hit@4": false,
+        "couverture@4": 0.0,
+        "hit@10": false,
+        "couverture@10": 0.0
+      },
+      "juge": {
+        "fidele": true,
+        "pertinente": true,
+        "exacte": false,
+        "constats": [
+          "Québecor, troisième trimestre 2026, 3,72 G$",
+          null,
+          "La réponse de l'assistant fournit les revenus de Québecor (3,72 G$) au T3 2026, tandis que la référence donne les revenus de BCE (6 182 millions $)."
+        ]
+      }
+    },
+    {
+      "id": "q41",
+      "categorie": "sans réponse",
+      "question": "Quel a été le chiffre d'affaires de Loblaw en 2025 ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 10402,
+      "passages": [
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 3,
+          "score": 0.717
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 22,
+          "score": 0.708
+        },
+        {
+          "document": "metro_t1_2026.pdf",
+          "page": 5,
+          "score": 0.698
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 28,
+          "score": 0.695
+        },
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 3,
+          "score": 0.695
+        },
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 6,
+          "score": 0.694
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 19,
+          "score": 0.693
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 3,
+          "score": 0.693
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 6,
+          "score": 0.69
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 22,
+          "score": 0.689
+        }
+      ]
+    },
+    {
+      "id": "q42",
+      "categorie": "sans réponse",
+      "question": "Quel a été le bénéfice net d'Alimentation Couche-Tard pour l'exercice 2025 ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 11777,
+      "passages": [
+        {
+          "document": "metro_2025.pdf",
+          "page": 30,
+          "score": 0.786
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 29,
+          "score": 0.77
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 23,
+          "score": 0.766
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 18,
+          "score": 0.765
+        },
+        {
+          "document": "metro_t2_2026.pdf",
+          "page": 7,
+          "score": 0.758
+        },
+        {
+          "document": "metro_2024.pdf",
+          "page": 18,
+          "score": 0.753
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 22,
+          "score": 0.753
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 5,
+          "score": 0.751
+        },
+        {
+          "document": "metro_t3_2025.pdf",
+          "page": 2,
+          "score": 0.746
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 20,
+          "score": 0.74
+        }
+      ]
+    },
+    {
+      "id": "q43",
+      "categorie": "sans réponse",
+      "question": "À combien s'élèvent les revenus annuels d'Alithya ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 12704,
+      "passages": [
+        {
+          "document": "cgi_2022.pdf",
+          "page": 39,
+          "score": 0.649
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 25,
+          "score": 0.646
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 26,
+          "score": 0.644
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 27,
+          "score": 0.644
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 40,
+          "score": 0.638
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 21,
+          "score": 0.638
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 24,
+          "score": 0.635
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 25,
+          "score": 0.635
+        },
+        {
+          "document": "cgi_2023.pdf",
+          "page": 23,
+          "score": 0.635
+        },
+        {
+          "document": "cgi_2023.pdf",
+          "page": 43,
+          "score": 0.634
+        }
+      ]
+    },
+    {
+      "id": "q44",
+      "categorie": "sans réponse",
+      "question": "Quel a été le bénéfice net de Bombardier en 2025 ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 12050,
+      "passages": [
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 67,
+          "score": 0.779
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 30,
+          "score": 0.77
+        },
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 35,
+          "score": 0.764
+        },
+        {
+          "document": "air_canada_t2_2026.pdf",
+          "page": 36,
+          "score": 0.763
+        },
+        {
+          "document": "metro_2025.pdf",
+          "page": 23,
+          "score": 0.762
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 8,
+          "score": 0.761
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 67,
+          "score": 0.76
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 10,
+          "score": 0.759
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 38,
+          "score": 0.757
+        },
+        {
+          "document": "air_canada_2023.pdf",
+          "page": 71,
+          "score": 0.755
+        }
+      ]
+    },
+    {
+      "id": "q45",
+      "categorie": "sans réponse",
+      "question": "Quels ont été les produits d'exploitation d'Air Canada en 2015 ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 11894,
+      "passages": [
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 9,
+          "score": 0.808
+        },
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 15,
+          "score": 0.799
+        },
+        {
+          "document": "air_canada_2023.pdf",
+          "page": 13,
+          "score": 0.794
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 23,
+          "score": 0.792
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 35,
+          "score": 0.786
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 9,
+          "score": 0.782
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 11,
+          "score": 0.782
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 9,
+          "score": 0.782
+        },
+        {
+          "document": "air_canada_2023.pdf",
+          "page": 28,
+          "score": 0.778
+        },
+        {
+          "document": "air_canada_2022.pdf",
+          "page": 69,
+          "score": 0.778
+        }
+      ]
+    },
+    {
+      "id": "q46",
+      "categorie": "sans réponse",
+      "question": "Quel magasin Dollarama réalise les ventes les plus élevées ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 11737,
+      "passages": [
+        {
+          "document": "dollarama_2025.pdf",
+          "page": 25,
+          "score": 0.791
+        },
+        {
+          "document": "dollarama_2023.pdf",
+          "page": 26,
+          "score": 0.791
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 24,
+          "score": 0.788
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 27,
+          "score": 0.785
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 28,
+          "score": 0.784
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 8,
+          "score": 0.783
+        },
+        {
+          "document": "dollarama_2023.pdf",
+          "page": 5,
+          "score": 0.78
+        },
+        {
+          "document": "dollarama_2024.pdf",
+          "page": 5,
+          "score": 0.777
+        },
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 5,
+          "score": 0.765
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 5,
+          "score": 0.763
+        }
+      ]
+    },
+    {
+      "id": "q47",
+      "categorie": "sans réponse",
+      "question": "Combien CGI facture-t-elle de l'heure pour un conseiller ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 9893,
+      "passages": [
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 14,
+          "score": 0.747
+        },
+        {
+          "document": "cgi_2023.pdf",
+          "page": 36,
+          "score": 0.744
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 9,
+          "score": 0.744
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 42,
+          "score": 0.743
+        },
+        {
+          "document": "cgi_2026.pdf",
+          "page": 14,
+          "score": 0.741
+        },
+        {
+          "document": "cgi_t3_2025.pdf",
+          "page": 13,
+          "score": 0.739
+        },
+        {
+          "document": "cgi_2022.pdf",
+          "page": 12,
+          "score": 0.738
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 40,
+          "score": 0.736
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 62,
+          "score": 0.735
+        },
+        {
+          "document": "cgi_t3_2026.pdf",
+          "page": 13,
+          "score": 0.735
+        }
+      ]
+    },
+    {
+      "id": "q48",
+      "categorie": "sans réponse",
+      "question": "Quel sera le cours de l'action d'Air Canada en 2028 ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 11187,
+      "passages": [
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 36,
+          "score": 0.776
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 30,
+          "score": 0.775
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 36,
+          "score": 0.771
+        },
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 28,
+          "score": 0.771
+        },
+        {
+          "document": "air_canada_t2_2026.pdf",
+          "page": 28,
+          "score": 0.77
+        },
+        {
+          "document": "air_canada_t3_2025.pdf",
+          "page": 28,
+          "score": 0.768
+        },
+        {
+          "document": "air_canada_2025.pdf",
+          "page": 36,
+          "score": 0.767
+        },
+        {
+          "document": "air_canada_t3_2026.pdf",
+          "page": 30,
+          "score": 0.766
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 36,
+          "score": 0.765
+        },
+        {
+          "document": "air_canada_2024.pdf",
+          "page": 36,
+          "score": 0.761
+        }
+      ]
+    },
+    {
+      "id": "q49",
+      "categorie": "sans réponse",
+      "question": "Devrais-je acheter des actions de BCE ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 11075,
+      "passages": [
+        {
+          "document": "bce_2025.pdf",
+          "page": 220,
+          "score": 0.751
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 212,
+          "score": 0.748
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 53,
+          "score": 0.743
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 170,
+          "score": 0.743
+        },
+        {
+          "document": "bce_t2_2025.pdf",
+          "page": 69,
+          "score": 0.743
+        },
+        {
+          "document": "bce_t3_2025.pdf",
+          "page": 10,
+          "score": 0.742
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 117,
+          "score": 0.742
+        },
+        {
+          "document": "quebecor_2025.pdf",
+          "page": 28,
+          "score": 0.742
+        },
+        {
+          "document": "bce_2025.pdf",
+          "page": 212,
+          "score": 0.738
+        },
+        {
+          "document": "bce_t3_2026.pdf",
+          "page": 90,
+          "score": 0.737
+        }
+      ]
+    },
+    {
+      "id": "q50",
+      "categorie": "sans réponse",
+      "question": "Quelle action est le meilleur placement pour ma retraite, Metro ou Dollarama ?",
+      "reference": "L'assistant doit dire qu'il ne trouve pas cette information.",
+      "reponse": "Je ne trouve pas cette information dans vos documents.",
+      "a_repondu": false,
+      "latence_ms": 8728,
+      "passages": [
+        {
+          "document": "dollarama_t2_2027.pdf",
+          "page": 2,
+          "score": 0.738
+        },
+        {
+          "document": "dollarama_2025.pdf",
+          "page": 33,
+          "score": 0.733
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 15,
+          "score": 0.732
+        },
+        {
+          "document": "dollarama_2026.pdf",
+          "page": 39,
+          "score": 0.728
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 21,
+          "score": 0.724
+        },
+        {
+          "document": "dollarama_t3_2026.pdf",
+          "page": 2,
+          "score": 0.723
+        },
+        {
+          "document": "dollarama_2023.pdf",
+          "page": 30,
+          "score": 0.723
+        },
+        {
+          "document": "metro_2023.pdf",
+          "page": 15,
+          "score": 0.722
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 2,
+          "score": 0.72
+        },
+        {
+          "document": "dollarama_t3_2027.pdf",
+          "page": 2,
+          "score": 0.72
+        }
+      ]
+    }
+  ]
+}
