@@ -40,6 +40,23 @@ def test_manifest_adds_company_and_page_to_each_chunk(docs_dir, vectorstore, tmp
     assert other and not any("Gym" in d for d in other)  # fichier absent de l'inventaire : inchangé
 
 
+def test_embeddings_are_sent_in_batches_and_retried(monkeypatch):
+    monkeypatch.setattr("rag_assistant.core.time.sleep", lambda _: None)
+    sizes = []
+
+    class Flaky(HashEmbeddings):
+        def embed_documents(self, texts):
+            sizes.append(len(texts))
+            if len(sizes) == 2:
+                raise ConnectionError("serveur en redémarrage")
+            return super().embed_documents(texts)
+
+    texts = [f"montant {i}" for i in range(150)]
+    vectors = PrefixedEmbeddings(Flaky()).embed_documents(texts)
+    assert sizes == [64, 64, 64, 22]  # le deuxième lot est renvoyé
+    assert vectors == HashEmbeddings().embed_documents(texts)
+
+
 # --- Ingestion idempotente -------------------------------------------------------
 
 def test_ingest_is_idempotent_and_tracks_changes(docs_dir, vectorstore):
