@@ -25,6 +25,7 @@ OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 LLM_MODEL = os.getenv("LLM_MODEL", "llama3.2")             # ~3 milliards de paramètres, tourne sur un portable
 EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")  # modèle de plongements (embeddings)
 LLM_NUM_CTX = int(os.getenv("LLM_NUM_CTX", "8192"))
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", "gemma3:4b")  # note les réponses du banc d'essai ; différent du LLM évalué
 # Préfixes de tâche : nomic-embed-text a été entraîné à distinguer une question (« search_query: »)
 # d'un passage à retrouver (« search_document: »). Ils servent seulement au calcul des vecteurs : le texte
 # stocké et cité reste intact. Changer de modèle ou de préfixes impose de réindexer (supprimer chroma_db).
@@ -36,6 +37,8 @@ EMBED_DOC_PREFIX = os.getenv("EMBED_DOC_PREFIX", "search_document:" if _NOMIC el
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "800"))        # caractères par morceau
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "120"))  # chevauchement pour ne pas couper une idée en deux
 TOP_K = int(os.getenv("TOP_K", "4"))                    # nombre de morceaux envoyés au LLM
+CANDIDATES = int(os.getenv("CANDIDATES", "20"))         # morceaux examinés avant de garder les TOP_K meilleurs
+PROMPT_PROFILE = os.getenv("PROMPT_PROFILE", "mes-papiers")  # mes-papiers | finance
 # Score de pertinence minimal (similarité cosinus, 0 à 1). Sous ce seuil, le morceau est ignoré ;
 # si aucun morceau ne passe, l'assistant répond qu'il ne sait pas, sans appeler le LLM.
 # Mesuré avec nomic-embed-text (README, « Réglages à calibrer ») : scores tassés entre 0,59 et 0,77,
