@@ -12,7 +12,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from . import config
-from .loaders import iter_files, load_file, split
+from .loaders import add_headers, iter_files, load_file, read_labels, split
 from .prompts import NO_ANSWER, PROMPT_VERSION, SYSTEM_PROMPT, USER_TEMPLATE
 
 
@@ -95,6 +95,7 @@ class Indexer:
         report = IngestReport()
         indexed = self._indexed()
         files = iter_files(directory)
+        labels = read_labels(config.CORPUS_MANIFEST) if config.CORPUS_MANIFEST else {}
         for path in files:
             docs = load_file(path)
             new_hash = docs[0].metadata["file_hash"] if docs else ""
@@ -107,7 +108,7 @@ class Indexer:
                 report.updated.append(path.name)
             else:
                 report.added.append(path.name)
-            chunks = split(docs)
+            chunks = add_headers(split(docs), labels)
             if chunks:
                 ids = [f"{path.name}:{new_hash}:{c.metadata['chunk']}" for c in chunks]
                 self.vs.add_documents(chunks, ids=ids)
