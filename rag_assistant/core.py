@@ -130,6 +130,7 @@ class Source:
     section: str
     score: float
     excerpt: str
+    page: int | None = None
 
 
 @dataclass
@@ -154,12 +155,14 @@ class Assistant:
         self.top_k = top_k or config.TOP_K
         self.min_relevance = config.MIN_RELEVANCE if min_relevance is None else min_relevance
 
-    def retrieve(self, question: str) -> list[Source]:
-        hits = self.vs.similarity_search_with_relevance_scores(question, k=self.top_k)
-        kept = [(d, s) for d, s in hits if s >= self.min_relevance]
+    def retrieve(self, question: str, k: int | None = None) -> list[Source]:
+        k = k or self.top_k
+        # On examine toujours autant de candidats : les k premiers sont les mêmes quel que soit k.
+        hits = self.vs.similarity_search_with_relevance_scores(question, k=max(k, config.CANDIDATES))
+        kept = [(d, s) for d, s in hits[:k] if s >= self.min_relevance]
         return [
             Source(ref=i, source=d.metadata.get("source", "?"), section=d.metadata.get("section", ""),
-                   score=round(float(s), 3), excerpt=d.page_content)
+                   score=round(float(s), 3), excerpt=d.page_content, page=d.metadata.get("page"))
             for i, (d, s) in enumerate(kept, start=1)
         ]
 

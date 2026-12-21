@@ -1,0 +1,255 @@
+"""Banc d'essai sur les rapports d'entreprise : mesure une configuration de recherche sur eval/questions.jsonl.
+
+  ENV_FILE=finance.env python -m rag_assistant.benchmark run        # recherche + réponses + juge
+  ENV_FILE=finance.env python -m rag_assistant.benchmark table      # results/comparatif.md
+
+Mesures
+- Récupération : hit@k (au moins un bon passage dans les k premiers), couverture@k (part des sources
+  nécessaires retrouvées, utile pour les questions multi-documents) et MRR@10. Un passage est bon s'il vient
+  d'une page qui contient la réponse (page de référence, ou autre page de la même entreprise avec les mêmes chiffres).
+- Génération : un LLM juge local note la fidélité aux extraits, la pertinence et l'exactitude.
+- Abstention : refus corrects sur les questions sans réponse, refus à tort sur les autres.
+- Latence : recherche + réponse, moyenne et p95, après une question de chauffe.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import platform
+import statistics
+import subprocess
+import sys
+import urllib.request
+from datetime import datetime
+from importlib.metadata import version
+from pathlib import Path
+
+from . import config
+from .core import Assistant, build_llm, build_vectorstore
+from .prompts import PROMPT_VERSION
+
+QUESTIONS = config.ROOT / "eval" / "questions.jsonl"
+RESULTS = config.ROOT / "results"
+KS = (1, 4, 10)
+CONFIGS = {"A": ("vector", "Recherche vectorielle seule")}
+
+
+# --- Récupération -------------------------------------------------------------
+
+def gold_pages(item: dict) -> list[set[tuple[str, int]]]:
+    """Une entrée par source nécessaire : l'ensemble des pages qui contiennent l'information."""
+    return [{(s["document"], s["page"])} | {(a["document"], a["page"]) for a in s["autres_pages"]}
+            for s in item["sources"]]
+
+
+def retrieval_scores(item: dict, ranked: list[tuple[str, int]]) -> dict:
+    needed = gold_pages(item)
+    good = set().union(*needed)
+    rank = next((i for i, p in enumerate(ranked[:10], start=1) if p in good), None)
+    out = {"rang": rank, "rr": 1 / rank if rank else 0.0}
+    for k in KS:
+        top = set(ranked[:k])
+        out[f"hit@{k}"] = bool(top & good)
+        out[f"couverture@{k}"] = sum(bool(top & pages) for pages in needed) / len(needed)
+    return out
+
+
+# --- Juge -----------------------------------------------------------------------
+
+FAITHFUL = """Tu vérifies si une réponse est fidèle à des extraits de rapports d'entreprise.
+Elle est fidèle si CHAQUE chiffre, date et affirmation figure dans les extraits, pour la bonne entreprise et la bonne
+période. Un calcul simple et juste à partir des extraits est accepté. Ne juge pas si la réponse est complète.
+
+EXTRAITS :
+{context}
+
+QUESTION : {question}
+RÉPONSE À VÉRIFIER : {answer}
+
+Explique en une phrase, puis donne ton verdict."""
+
+CORRECT = """Tu compares la réponse d'un assistant à la réponse de référence, qui est la bonne.
+- pertinente : la réponse traite bien la question posée, même si elle se trompe.
+- exacte : elle donne les mêmes informations essentielles que la référence. Un arrondi ou une autre unité équivalente
+  est accepté (7 255,8 millions = 7 255 754 milliers). Un chiffre différent, manquant ou d'une autre période : inexacte.
+
+QUESTION : {question}
+RÉFÉRENCE : {reference}
+RÉPONSE DE L'ASSISTANT : {answer}
+
+Explique en une phrase, puis donne ton verdict."""
+
+
+def _ask_judge(prompt: str, fields: list[str]) -> dict:
+    schema = {"type": "object", "required": ["explication", *fields],
+              "properties": {"explication": {"type": "string"}, **{f: {"type": "boolean"} for f in fields}}}
+    body = {"model": config.JUDGE_MODEL, "prompt": prompt, "stream": False, "format": schema,
+            "options": {"temperature": 0, "seed": 0, "num_ctx": config.LLM_NUM_CTX, "num_predict": 300}}
+    req = urllib.request.Request(f"{config.OLLAMA_BASE_URL}/api/generate", json.dumps(body).encode())
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.loads(json.load(r)["response"])
+
+
+def judge(row: dict) -> dict:
+    a = _ask_judge(FAITHFUL.format(context="\n\n".join(row["extraits"]), question=row["question"],
+                                   answer=row["reponse"]), ["fidele"])
+    b = _ask_judge(CORRECT.format(question=row["question"], reference=row["reference"], answer=row["reponse"]),
+                   ["pertinente", "exacte"])
+    return {"fidele": a["fidele"], "pertinente": b["pertinente"], "exacte": b["exacte"],
+            "explications": [a["explication"], b["explication"]]}
+
+
+# --- Exécution --------------------------------------------------------------------
+
+def _p95(xs: list[int]) -> int:
+    return sorted(xs)[math.ceil(0.95 * len(xs)) - 1]
+
+
+def summarize(rows: list[dict]) -> dict:
+    """Tout est donné en [succès, total] pour que chaque pourcentage puisse être refait à la main."""
+    pos = [r for r in rows if r["categorie"] != "sans réponse"]
+    neg = [r for r in rows if r["categorie"] == "sans réponse"]
+    judged = [r for r in pos if r.get("juge")]
+    count = lambda rs, f: [sum(bool(f(r)) for r in rs), len(rs)]  # noqa: E731
+    lat = [r["latence_ms"] for r in rows]
+    out = {f"hit@{k}": count(pos, lambda r, k=k: r["recuperation"][f"hit@{k}"]) for k in KS}
+    out |= {f"couverture@{k}": round(statistics.mean(r["recuperation"][f"couverture@{k}"] for r in pos), 4) for k in KS}
+    out["mrr@10"] = round(statistics.mean(r["recuperation"]["rr"] for r in pos), 4)
+    out["abstention_correcte"] = count(neg, lambda r: not r["a_repondu"])
+    out["refus_a_tort"] = count(pos, lambda r: not r["a_repondu"])
+    if judged:
+        # Fidélité : sur les réponses données. Pertinence et exactitude : sur les 40 questions (un refus compte comme un échec).
+        out["fidelite"] = count(judged, lambda r: r["juge"]["fidele"])
+        out["pertinence"] = count(pos, lambda r: r.get("juge") and r["juge"]["pertinente"])
+        out["exactitude"] = count(pos, lambda r: r.get("juge") and r["juge"]["exacte"])
+    out["latence_moyenne_ms"] = round(statistics.mean(lat))
+    out["latence_p95_ms"] = _p95(lat)
+    return out
+
+
+def _ollama(path: str) -> dict:
+    with urllib.request.urlopen(config.OLLAMA_BASE_URL + path, timeout=30) as r:
+        return json.load(r)
+
+
+def environment(vectorstore, mode: str) -> dict:
+    digests = {m["name"]: m["digest"][:12] for m in _ollama("/api/tags")["models"]}
+    tag = lambda m: m if ":" in m else f"{m}:latest"  # noqa: E731
+    git = lambda *a: subprocess.run(["git", *a], cwd=config.ROOT, capture_output=True, text=True).stdout.strip()  # noqa: E731
+    return {
+        "modeles": {role: {"nom": m, "empreinte": digests.get(tag(m))} for role, m in
+                    {"llm": config.LLM_MODEL, "plongements": config.EMBED_MODEL, "juge": config.JUDGE_MODEL}.items()},
+        "configuration": {"mode": mode, "top_k": config.TOP_K, "candidats": config.CANDIDATES,
+                          "chunk_size": config.CHUNK_SIZE, "chunk_overlap": config.CHUNK_OVERLAP,
+                          "min_relevance": config.MIN_RELEVANCE, "temperature": 0, "num_ctx": config.LLM_NUM_CTX,
+                          "prompt": PROMPT_VERSION},
+        "index": {"morceaux": vectorstore._collection.count()},
+        "questions_sha256": hashlib.sha256(QUESTIONS.read_bytes()).hexdigest()[:16],
+        "versions": {"python": platform.python_version(), "ollama": _ollama("/api/version")["version"],
+                     **{p: version(p) for p in ("langchain-core", "langchain-chroma", "langchain-ollama", "chromadb")}},
+        "commit": git("rev-parse", "--short", "HEAD"),
+        "code_modifie": bool(git("status", "--porcelain", "--", "rag_assistant", "finance.env", "eval")),
+    }
+
+
+def run(letters: list[str]) -> list[Path]:
+    items = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
+    if any(it["statut"] != "validée" for it in items):
+        raise SystemExit("Des questions ne sont pas validées : relire eval/questions_a_valider.md d'abord.")
+    vs, llm = build_vectorstore(), build_llm()
+    assistants = {c: Assistant(vs, llm) for c in letters}
+    rows: dict[str, list[dict]] = {c: [] for c in letters}
+    for a in assistants.values():
+        a.ask("De quoi parlent ces rapports ?")  # chauffe : chargement des modèles, hors mesure
+    # Configurations entrelacées, question par question : la charge de la machine les touche toutes pareil.
+    for n, it in enumerate(items):
+        for c in letters[n % len(letters):] + letters[:n % len(letters)]:
+            ans = assistants[c].ask(it["question"])
+            top = assistants[c].retrieve(it["question"], k=max(KS))
+            row = {"id": it["id"], "categorie": it["categorie"], "question": it["question"], "reference": it["reponse"],
+                   "reponse": ans.answer, "a_repondu": ans.answered, "latence_ms": ans.latency_ms,
+                   "passages": [{"document": s.source, "page": s.page, "score": s.score} for s in top],
+                   "extraits": [s.excerpt for s in top[:config.TOP_K]]}
+            if it["sources"]:
+                row["recuperation"] = retrieval_scores(it, [(s.source, s.page) for s in top])
+            rows[c].append(row)
+        print(f"\r{n + 1}/{len(items)} questions", end="", flush=True)
+    print()
+    paths = []
+    RESULTS.mkdir(exist_ok=True)
+    stamp = datetime.now()
+    # Le juge passe à la fin : deux gros modèles en mémoire en même temps fausseraient les latences.
+    for c in letters:
+        for r in rows[c]:
+            if r["a_repondu"] and r["categorie"] != "sans réponse":
+                r["juge"] = judge(r)
+        report = {"date": stamp.isoformat(timespec="seconds"), "config": c, "description": CONFIGS[c][1],
+                  **environment(vs, CONFIGS[c][0]), "mesures": summarize(rows[c]), "questions": rows[c]}
+        path = RESULTS / f"{stamp:%Y%m%d-%H%M%S}_{c}.json"
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"{c} : {path}")
+        paths.append(path)
+    return paths
+
+
+# --- Tableau ------------------------------------------------------------------------
+
+def wilson(ok: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Intervalle de confiance à 95 % d'une proportion (Wilson), fiable même sur de petits échantillons."""
+    p, d = ok / n, 1 + z * z / n
+    mid, half = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+ROWS = [("hit@1", "Récupération, hit@1"), ("hit@4", "Récupération, hit@4"), ("hit@10", "Récupération, hit@10"),
+        ("couverture@4", "Couverture des sources@4"), ("mrr@10", "MRR@10"), ("fidelite", "Fidélité aux extraits (juge)"),
+        ("pertinence", "Pertinence (juge)"), ("exactitude", "Exactitude (juge)"),
+        ("abstention_correcte", "Abstention correcte"), ("refus_a_tort", "Refus à tort"),
+        ("latence_moyenne_ms", "Latence moyenne"), ("latence_p95_ms", "Latence p95")]
+
+
+def _cell(key: str, v) -> str:
+    fr = lambda x, d=1: f"{x:.{d}f}".replace(".", ",")  # noqa: E731
+    if v is None:
+        return "–"
+    if isinstance(v, list):
+        lo, hi = wilson(*v)
+        return f"{fr(100 * v[0] / v[1])} % ({v[0]}/{v[1]}) [{100 * lo:.0f}–{100 * hi:.0f}]"
+    if key.startswith("latence"):
+        return f"{fr(v / 1000)} s"
+    return f"{fr(100 * v)} %" if key.startswith("couverture") else fr(v, 3)
+
+
+def table() -> str:
+    latest = {}
+    for p in sorted(RESULTS.glob("*_[A-D].json")):
+        r = json.loads(p.read_text(encoding="utf-8"))
+        latest[r["config"]] = (p.name, r)
+    cs = sorted(latest)
+    lines = ["| Mesure | " + " | ".join(f"{c}. {latest[c][1]['description']}" for c in cs) + " |", "|---" * (len(cs) + 1) + "|"]
+    lines += [f"| {name} | " + " | ".join(_cell(k, latest[c][1]["mesures"].get(k)) for c in cs) + " |" for k, name in ROWS]
+    lines += ["", "Entre crochets : intervalle de confiance à 95 %. Sources : "
+              + ", ".join(f"`results/{latest[c][0]}`" for c in cs) + "."]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="rag_assistant.benchmark")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("configs", nargs="*", help="A, B, C, D (toutes par défaut)")
+    sub.add_parser("table")
+    args = p.parse_args(argv)
+    if args.cmd == "run":
+        run(args.configs or list(CONFIGS))
+    text = table()
+    (RESULTS / "comparatif.md").write_text(text, encoding="utf-8")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
