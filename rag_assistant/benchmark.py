@@ -324,8 +324,8 @@ def wilson(ok: int, n: int, z: float = 1.96) -> tuple[float, float]:
 ROWS = [("hit@1", "Récupération, hit@1"), ("hit@4", "Récupération, hit@4"), ("hit@10", "Récupération, hit@10"),
         ("couverture@4", "Couverture des sources@4"), ("mrr@10", "MRR@10"), ("fidelite", "Fidélité aux extraits (juge)"),
         ("pertinence", "Pertinence (juge)"), ("exactitude", "Exactitude (juge)"),
-        ("abstention_correcte", "Abstention correcte"), ("refus_a_tort", "Refus à tort"),
-        ("latence_moyenne_ms", "Latence moyenne"), ("latence_p95_ms", "Latence p95")]
+        ("abstention_correcte", "Abstention correcte"), ("refus_a_tort", "Refus à tort")]
+# Les latences restent dans les fichiers JSON : mesurées à des moments différents, elles ne se comparent pas.
 
 
 def _cell(key: str, v) -> str:
@@ -335,8 +335,6 @@ def _cell(key: str, v) -> str:
     if isinstance(v, list):
         lo, hi = wilson(*v)
         return f"{fr(100 * v[0] / v[1])} % ({v[0]}/{v[1]}) [{100 * lo:.0f}–{100 * hi:.0f}]"
-    if key.startswith("latence"):
-        return f"{fr(v / 1000)} s"
     return f"{fr(100 * v)} %" if key.startswith("couverture") else fr(v, 3)
 
 
