@@ -71,12 +71,15 @@ def build_llm() -> BaseChatModel:
 def build_vectorstore(embeddings: Embeddings | None = None, persist_dir: Path | None = None):
     from langchain_chroma import Chroma
 
-    return Chroma(
+    vs = Chroma(
         collection_name=config.COLLECTION,
         embedding_function=embeddings or build_embeddings(),
         persist_directory=str(persist_dir or config.CHROMA_DIR),
         collection_configuration={"hnsw": {"space": "cosine"}},  # score de pertinence = 1 − distance cosinus
     )
+    if config.EF_SEARCH:
+        vs._collection.modify(configuration={"hnsw": {"ef_search": config.EF_SEARCH}})
+    return vs
 
 
 # --- Indexation -----------------------------------------------------------------
