@@ -34,6 +34,18 @@ def test_reranker_is_not_called_below_the_relevance_floor(docs_dir, vectorstore)
     assert not a.ask(Q).answered and not hasattr(fake, "seen")
 
 
+def test_hybrid_candidates_are_all_reranked(docs_dir, vectorstore, monkeypatch):
+    Indexer(vectorstore).ingest_dir(docs_dir)
+    monkeypatch.setattr("rag_assistant.config.CANDIDATES", 3)
+    llm, fake = ExplodingLLM(responses=["x"]), ReverseReranker()
+    a = Assistant(vectorstore, llm, min_relevance=0, mode="hybrid+rerank", reranker=fake)
+    top = a.retrieve(Q, k=2)
+    vector = {d.page_content for d in vectorstore.similarity_search(Q, k=3)}
+    keywords = {d.page_content for d in a.keywords.search(Q, 3)}
+    assert set(fake.seen) == vector | keywords and len(fake.seen) == len(vector | keywords)
+    assert [s.excerpt for s in top] == fake.seen[::-1][:2]
+
+
 def test_missing_model_says_how_to_get_it(tmp_path):
     with pytest.raises(FileNotFoundError, match="python -m rag_assistant.reranker"):
         Reranker(tmp_path)

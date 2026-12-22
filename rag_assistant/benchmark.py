@@ -39,7 +39,7 @@ PROOFS = config.ROOT / "eval" / "preuves.json"
 RESULTS = config.ROOT / "results"
 KS = (1, 4, 10)
 CONFIGS = {"A": ("vector", "Vecteurs seuls"), "B": ("hybrid", "Hybride (vecteurs + BM25)"),
-           "C": ("vector+rerank", "Vecteurs + reranker")}
+           "C": ("vector+rerank", "Vecteurs + reranker"), "D": ("hybrid+rerank", "Hybride + reranker")}
 
 
 # --- Récupération -------------------------------------------------------------

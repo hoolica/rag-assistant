@@ -167,7 +167,7 @@ class Answer:
         return asdict(self)
 
 
-SEARCH_MODES = ("vector", "hybrid", "vector+rerank")
+SEARCH_MODES = ("vector", "hybrid", "vector+rerank", "hybrid+rerank")
 
 
 class Assistant:
@@ -194,7 +194,7 @@ class Assistant:
             # Le score affiché devient celui de la fusion : il ordonne, mais ne se compare pas à un cosinus.
             kept = fuse([[d for d, _ in kept], self.keywords.search(question, n)])
         if self.reranker and kept:
-            docs = [d for d, _ in kept[:n]]
+            docs = [d for d, _ in kept]  # n candidats, ou jusqu'à 2 n en hybride (n par méthode)
             scores = self.reranker.score(question, [d.page_content for d in docs])
             kept = sorted(zip(docs, scores), key=lambda x: -x[1])  # tri stable : à égalité, l'ordre de la recherche
         return [
