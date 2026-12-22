@@ -5,8 +5,8 @@
 
 Mesures
 - Récupération : hit@k (au moins un bon passage dans les k premiers), couverture@k (part des sources
-  nécessaires retrouvées, utile pour les questions multi-documents) et MRR@10. Un passage est bon s'il vient
-  d'une page qui contient la réponse (page de référence, ou autre page de la même entreprise avec les mêmes chiffres).
+  nécessaires retrouvées, utile pour les questions multi-documents) et MRR@10. Un passage est bon si son texte
+  contient la réponse, pour la bonne entreprise : eval/preuves.json donne les formes acceptées de chaque information.
 - Génération : un LLM juge local note la fidélité aux extraits, la pertinence et l'exactitude.
 - Abstention : refus corrects sur les questions sans réponse, refus à tort sur les autres.
 - Latence : recherche + réponse, moyenne et p95, après une question de chauffe.
@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 import platform
+import re
 import statistics
 import subprocess
 import sys
@@ -29,9 +30,11 @@ from pathlib import Path
 
 from . import config
 from .core import Assistant, build_llm, build_vectorstore
+from .loaders import read_manifest
 from .prompts import PROMPT_VERSION
 
 QUESTIONS = config.ROOT / "eval" / "questions.jsonl"
+PROOFS = config.ROOT / "eval" / "preuves.json"
 RESULTS = config.ROOT / "results"
 KS = (1, 4, 10)
 CONFIGS = {"A": ("vector", "Recherche vectorielle seule")}
@@ -39,21 +42,54 @@ CONFIGS = {"A": ("vector", "Recherche vectorielle seule")}
 
 # --- Récupération -------------------------------------------------------------
 
-def gold_pages(item: dict) -> list[set[tuple[str, int]]]:
-    """Une entrée par source nécessaire : l'ensemble des pages qui contiennent l'information."""
-    return [{(s["document"], s["page"])} | {(a["document"], a["page"]) for a in s["autres_pages"]}
-            for s in item["sources"]]
+def _normalize(text: str) -> str:
+    return re.sub(r"\s+", " ", text.replace("’", "'"))
 
 
-def retrieval_scores(item: dict, ranked: list[tuple[str, int]]) -> dict:
-    needed = gold_pages(item)
-    good = set().union(*needed)
-    rank = next((i for i, p in enumerate(ranked[:10], start=1) if p in good), None)
-    out = {"rang": rank, "rr": 1 / rank if rank else 0.0}
+def found_facts(facts: list[dict], source: str, company: str, text: str) -> list[int]:
+    """Numéros des informations nécessaires que contient ce passage."""
+    text = _normalize(text)
+    return [i for i, f in enumerate(facts)
+            if f["entreprise"] == company and source in f.get("documents", [source])
+            and all(re.search(m, text) for m in f["motifs"])]
+
+
+def retrieval_scores(facts: list[dict], ranked: list[tuple[str, str, str]]) -> dict:
+    """ranked : (document, entreprise, texte) des passages, du meilleur au moins bon."""
+    found = [found_facts(facts, *p) for p in ranked[:10]]
+    rank = next((i for i, f in enumerate(found, start=1) if f), None)
+    out = {"rang": rank, "rr": 1 / rank if rank else 0.0, "informations_trouvees": found}
     for k in KS:
-        top = set(ranked[:k])
-        out[f"hit@{k}"] = bool(top & good)
-        out[f"couverture@{k}"] = sum(bool(top & pages) for pages in needed) / len(needed)
+        out[f"hit@{k}"] = any(found[:k])
+        out[f"couverture@{k}"] = len({i for f in found[:k] for i in f}) / len(facts)
+    return out
+
+
+def _load_facts(items: list[dict]) -> tuple[dict, dict]:
+    facts = json.loads(PROOFS.read_text(encoding="utf-8"))
+    missing = [it["id"] for it in items if it["sources"] and it["id"] not in facts]
+    if missing:
+        raise SystemExit(f"Aucune forme acceptée dans {PROOFS.name} pour : {missing}")
+    return facts, {row["fichier"]: row["entreprise"] for row in read_manifest(config.CORPUS_MANIFEST)}
+
+
+def rescore_file(path: Path) -> Path:
+    """Recalcule la récupération d'une mesure passée, sans refaire les réponses. L'original n'est pas modifié."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    items = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
+    facts, companies = _load_facts(items)
+    assistant = Assistant(build_vectorstore(), None)
+    for r in report["questions"]:
+        if "recuperation" not in r:
+            continue
+        top = assistant.retrieve(r["question"], k=max(KS))
+        if [(p["document"], p["page"]) for p in r["passages"]] != [(s.source, s.page) for s in top]:
+            raise SystemExit(f"{r['id']} : la recherche ne redonne pas les mêmes passages, recalcul impossible.")
+        r["recuperation"] = retrieval_scores(facts[r["id"]], [(s.source, companies[s.source], s.excerpt) for s in top])
+    report |= {"recalcule_depuis": path.name, "recalcule_le": datetime.now().isoformat(timespec="seconds"),
+               "preuves_sha256": _sha(PROOFS), "mesures": summarize(report["questions"])}
+    out = path.with_name(f"{datetime.now():%Y%m%d-%H%M%S}_{report['config']}.json")
+    _save(out, report)
     return out
 
 
@@ -140,6 +176,10 @@ def summarize(rows: list[dict]) -> dict:
     return out
 
 
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
 def _ollama(path: str) -> dict:
     with urllib.request.urlopen(config.OLLAMA_BASE_URL + path, timeout=30) as r:
         return json.load(r)
@@ -157,7 +197,8 @@ def environment(vectorstore, mode: str) -> dict:
                           "min_relevance": config.MIN_RELEVANCE, "temperature": 0, "num_ctx": config.LLM_NUM_CTX,
                           "prompt": PROMPT_VERSION},
         "index": {"morceaux": vectorstore._collection.count()},
-        "questions_sha256": hashlib.sha256(QUESTIONS.read_bytes()).hexdigest()[:16],
+        "questions_sha256": _sha(QUESTIONS),
+        "preuves_sha256": _sha(PROOFS),
         "versions": {"python": platform.python_version(), "ollama": _ollama("/api/version")["version"],
                      **{p: version(p) for p in ("langchain-core", "langchain-chroma", "langchain-ollama", "chromadb")}},
         "commit": git("rev-parse", "--short", "HEAD"),
@@ -169,6 +210,7 @@ def run(letters: list[str]) -> list[Path]:
     items = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
     if any(it["statut"] != "validée" for it in items):
         raise SystemExit("Des questions ne sont pas validées : relire eval/questions_a_valider.md d'abord.")
+    facts, companies = _load_facts(items)
     vs, llm = build_vectorstore(), build_llm()
     assistants = {c: Assistant(vs, llm) for c in letters}
     rows: dict[str, list[dict]] = {c: [] for c in letters}
@@ -184,7 +226,8 @@ def run(letters: list[str]) -> list[Path]:
                    "passages": [{"document": s.source, "page": s.page, "score": s.score} for s in top],
                    "extraits": [s.excerpt for s in top[:config.TOP_K]]}
             if it["sources"]:
-                row["recuperation"] = retrieval_scores(it, [(s.source, s.page) for s in top])
+                row["recuperation"] = retrieval_scores(
+                    facts[it["id"]], [(s.source, companies[s.source], s.excerpt) for s in top])
             rows[c].append(row)
         print(f"\r{n + 1}/{len(items)} questions", end="", flush=True)
     print()
@@ -281,12 +324,16 @@ def main(argv=None) -> int:
     r.add_argument("configs", nargs="*", help="A, B, C, D (toutes par défaut)")
     j = sub.add_parser("judge", help="reprendre la notation d'un fichier de résultats")
     j.add_argument("fichier", type=Path)
+    q = sub.add_parser("rescore", help="recalculer la récupération d'un fichier, dans un nouveau fichier")
+    q.add_argument("fichier", type=Path)
     sub.add_parser("table")
     args = p.parse_args(argv)
     if args.cmd == "run":
         run(args.configs or list(CONFIGS))
     elif args.cmd == "judge":
         judge_file(args.fichier)
+    elif args.cmd == "rescore":
+        print(rescore_file(args.fichier))
     text = table()
     (RESULTS / "comparatif.md").write_text(text, encoding="utf-8")
     print(text)
