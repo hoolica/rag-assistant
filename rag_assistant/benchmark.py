@@ -134,7 +134,7 @@ def _ask_judge(prompt: str, notes: list[str], verdicts: list[str]) -> dict:
     schema = {"type": "object", "required": [*notes, *verdicts],
               "properties": {n: {"type": "string"} for n in notes} | {v: {"type": "boolean"} for v in verdicts}}
     body = {"model": config.JUDGE_MODEL, "prompt": prompt, "stream": False, "format": schema,
-            "options": {"temperature": 0, "seed": 0, "num_ctx": config.LLM_NUM_CTX, "num_predict": 600}}
+            "options": {"temperature": 0, "seed": 0, "num_ctx": config.LLM_NUM_CTX, "num_predict": 1500}}  # 600 coupait une preuve trop longue
     req = urllib.request.Request(f"{config.OLLAMA_BASE_URL}/api/generate", json.dumps(body).encode())
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.loads(json.load(r)["response"])
