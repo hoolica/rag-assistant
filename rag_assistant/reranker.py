@@ -23,6 +23,7 @@ FILES = {  # nom local : (chemin dans le dépôt, SHA-256)
 }
 MAX_TOKENS = 512  # limite du modèle ; un passage de 800 caractères tient largement
 PAD_ID = 1
+BATCH = 8  # passages relus à la fois : mêmes notes que tous ensemble, mais mémoire limitée
 
 
 class Reranker:
@@ -44,14 +45,15 @@ class Reranker:
         """Une note par passage : plus elle est haute, mieux il répond. Sans échelle fixe, elle peut être négative."""
         import numpy as np
 
-        if not passages:
-            return []
-        enc = self.tokenizer.encode_batch([(question, p) for p in passages])
-        logits = self.session.run(None, {
-            "input_ids": np.array([e.ids for e in enc], dtype=np.int64),
-            "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
-        })[0]
-        return [float(x) for x in logits.reshape(-1)]
+        scores: list[float] = []
+        for i in range(0, len(passages), BATCH):
+            enc = self.tokenizer.encode_batch([(question, p) for p in passages[i : i + BATCH]])
+            logits = self.session.run(None, {
+                "input_ids": np.array([e.ids for e in enc], dtype=np.int64),
+                "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
+            })[0]
+            scores += [float(x) for x in logits.reshape(-1)]
+        return scores
 
 
 @lru_cache(maxsize=1)
