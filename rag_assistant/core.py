@@ -12,6 +12,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from . import config
+from .keywords import KeywordIndex, fuse
 from .loaders import add_headers, iter_files, load_file, read_labels, split
 from .prompts import NO_ANSWER, PROMPT_VERSION, SYSTEM_PROMPT, USER_TEMPLATE
 
@@ -165,22 +166,35 @@ class Answer:
         return asdict(self)
 
 
+SEARCH_MODES = ("vector", "hybrid")
+
+
 class Assistant:
-    def __init__(self, vectorstore, llm: BaseChatModel, top_k: int | None = None, min_relevance: float | None = None):
+    def __init__(self, vectorstore, llm: BaseChatModel, top_k: int | None = None, min_relevance: float | None = None,
+                 mode: str | None = None):
         self.vs = vectorstore
         self.llm = llm
         self.top_k = top_k or config.TOP_K
         self.min_relevance = config.MIN_RELEVANCE if min_relevance is None else min_relevance
+        self.mode = mode or config.SEARCH_MODE
+        if self.mode not in SEARCH_MODES:
+            raise ValueError(f"SEARCH_MODE inconnu : {self.mode} (choix : {', '.join(SEARCH_MODES)})")
+        # Construit une fois : après une nouvelle indexation, recréer l'Assistant.
+        self.keywords = KeywordIndex(vectorstore) if self.mode == "hybrid" else None
 
     def retrieve(self, question: str, k: int | None = None) -> list[Source]:
         k = k or self.top_k
         # On examine toujours autant de candidats : les k premiers sont les mêmes quel que soit k.
-        hits = self.vs.similarity_search_with_relevance_scores(question, k=max(k, config.CANDIDATES))
-        kept = [(d, s) for d, s in hits[:k] if s >= self.min_relevance]
+        n = max(k, config.CANDIDATES)
+        hits = self.vs.similarity_search_with_relevance_scores(question, k=n)
+        kept = [(d, s) for d, s in hits if s >= self.min_relevance]
+        if self.keywords and kept:  # rien au-dessus du plancher : on refuse, même si des mots courants concordent
+            # Le score affiché devient celui de la fusion : il ordonne, mais ne se compare pas à un cosinus.
+            kept = fuse([[d for d, _ in kept], self.keywords.search(question, n)])
         return [
             Source(ref=i, source=d.metadata.get("source", "?"), section=d.metadata.get("section", ""),
-                   score=round(float(s), 3), excerpt=d.page_content, page=d.metadata.get("page"))
-            for i, (d, s) in enumerate(kept, start=1)
+                   score=round(float(s), 4), excerpt=d.page_content, page=d.metadata.get("page"))
+            for i, (d, s) in enumerate(kept[:k], start=1)
         ]
 
     def ask(self, question: str) -> Answer:
