@@ -40,3 +40,4 @@ CLAUDE.md
 .DS_Store
 .idea/
 .vscode/
+results/.partiel-*

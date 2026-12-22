@@ -1,6 +1,7 @@
 import pytest
 
 from rag_assistant import benchmark as b
+from rag_assistant.core import Answer
 
 FACTS = [{"entreprise": "Metro", "motifs": ["[Vv]entes", r"(?<!\d)22 006,7"]},
          {"entreprise": "CGI", "motifs": [r"94 000"], "documents": ["cgi_2025.pdf"]}]
@@ -72,3 +73,43 @@ def test_judging_resumes_and_flags_unreadable_verdicts(tmp_path, monkeypatch):
     b.judge_file(path)
     m = b.json.loads(path.read_text())["mesures"]
     assert calls == ["q1", "q2", "q2"] and m["verdicts_manquants"] == 0 and m["exactitude"] == [2, 2]
+
+
+def test_interrupted_run_resumes_without_repeating_questions(tmp_path, monkeypatch):
+    items = [{"id": f"q{i}", "categorie": "sans réponse", "question": f"Q{i}", "reponse": "", "sources": [],
+              "statut": "validée"} for i in range(1, 5)]
+    items[0] |= {"categorie": "fait simple", "sources": [{}]}
+    (tmp_path / "q.jsonl").write_text("\n".join(b.json.dumps(i) for i in items), encoding="utf-8")
+    monkeypatch.setattr(b, "QUESTIONS", tmp_path / "q.jsonl")
+    monkeypatch.setattr(b, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(b, "build_vectorstore", lambda: None)
+    monkeypatch.setattr(b, "build_llm", lambda: None)
+    monkeypatch.setattr(b, "environment", lambda vs, mode: {"mode": mode})
+    monkeypatch.setattr(b, "judge_file", lambda path: None)
+    monkeypatch.setattr(b, "_load_facts", lambda items: ({"q1": FACTS}, {}))
+    asked, crash = [], {"on": True}
+
+    class Fake:
+        def __init__(self, vs, llm, mode):
+            self.mode = mode
+
+        def ask(self, q):
+            if crash["on"] and q == "Q3" and self.mode == "hybrid":
+                raise KeyboardInterrupt
+            asked.append((q, self.mode))
+            return Answer(q, "x", False, [], True, 5, "m")
+
+        def retrieve(self, q, k):
+            return []
+
+    monkeypatch.setattr(b, "Assistant", Fake)
+    with pytest.raises(KeyboardInterrupt):
+        b.run(["A", "B"])
+    asked.clear()
+    crash["on"] = False
+    paths = b.run(["A", "B"])
+    assert {q for q, _ in asked if q.startswith("Q")} == {"Q3", "Q4"}
+    for p in paths:
+        report = b.json.loads(p.read_text(encoding="utf-8"))
+        assert [r["id"] for r in report["questions"]] == ["q1", "q2", "q3", "q4"] and report["reprises"] == 1
+    assert not list((tmp_path / "results").glob(".partiel*"))
