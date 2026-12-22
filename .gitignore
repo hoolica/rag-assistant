@@ -36,8 +36,12 @@ data/docs/*
 
 # Notes personnelles et outils
 CLAUDE.md
+notes/
 .claude/
 .DS_Store
 .idea/
 .vscode/
 results/.partiel-*
+
+# Modèles téléchargés (reranker)
+models/

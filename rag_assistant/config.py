@@ -41,7 +41,9 @@ CANDIDATES = int(os.getenv("CANDIDATES", "20"))         # morceaux examinés ava
 # Précision de la recherche approchée de Chroma (HNSW). 0 : réglage de Chroma (100). Sur un gros index, 100 laisse
 # passer quelques-uns des meilleurs morceaux, et pas toujours les mêmes d'une exécution à l'autre.
 EF_SEARCH = int(os.getenv("EF_SEARCH", "0"))
-SEARCH_MODE = os.getenv("SEARCH_MODE", "vector")        # vector | hybrid (vecteurs + mots-clés BM25)
+# vector | hybrid (vecteurs + mots-clés BM25) ; « +rerank » ajoute un reclassement : vector+rerank
+SEARCH_MODE = os.getenv("SEARCH_MODE", "vector")
+RERANKER_DIR = Path(os.getenv("RERANKER_DIR", ROOT / "models" / "reranker"))  # python -m rag_assistant.reranker
 PROMPT_PROFILE = os.getenv("PROMPT_PROFILE", "mes-papiers")  # mes-papiers | finance
 # Score de pertinence minimal (similarité cosinus, 0 à 1). Sous ce seuil, le morceau est ignoré ;
 # si aucun morceau ne passe, l'assistant répond qu'il ne sait pas, sans appeler le LLM.

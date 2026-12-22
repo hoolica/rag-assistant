@@ -15,6 +15,7 @@ from . import config
 from .keywords import KeywordIndex, fuse
 from .loaders import add_headers, iter_files, load_file, read_labels, split
 from .prompts import NO_ANSWER, PROMPT_VERSION, SYSTEM_PROMPT, USER_TEMPLATE
+from .reranker import load_reranker
 
 
 # --- Fabriques ----------------------------------------------------------------
@@ -166,12 +167,12 @@ class Answer:
         return asdict(self)
 
 
-SEARCH_MODES = ("vector", "hybrid")
+SEARCH_MODES = ("vector", "hybrid", "vector+rerank")
 
 
 class Assistant:
     def __init__(self, vectorstore, llm: BaseChatModel, top_k: int | None = None, min_relevance: float | None = None,
-                 mode: str | None = None):
+                 mode: str | None = None, reranker=None):
         self.vs = vectorstore
         self.llm = llm
         self.top_k = top_k or config.TOP_K
@@ -180,7 +181,8 @@ class Assistant:
         if self.mode not in SEARCH_MODES:
             raise ValueError(f"SEARCH_MODE inconnu : {self.mode} (choix : {', '.join(SEARCH_MODES)})")
         # Construit une fois : après une nouvelle indexation, recréer l'Assistant.
-        self.keywords = KeywordIndex(vectorstore) if self.mode == "hybrid" else None
+        self.keywords = KeywordIndex(vectorstore) if self.mode.startswith("hybrid") else None
+        self.reranker = (reranker or load_reranker(config.RERANKER_DIR)) if self.mode.endswith("+rerank") else None
 
     def retrieve(self, question: str, k: int | None = None) -> list[Source]:
         k = k or self.top_k
@@ -191,6 +193,10 @@ class Assistant:
         if self.keywords and kept:  # rien au-dessus du plancher : on refuse, même si des mots courants concordent
             # Le score affiché devient celui de la fusion : il ordonne, mais ne se compare pas à un cosinus.
             kept = fuse([[d for d, _ in kept], self.keywords.search(question, n)])
+        if self.reranker and kept:
+            docs = [d for d, _ in kept[:n]]
+            scores = self.reranker.score(question, [d.page_content for d in docs])
+            kept = sorted(zip(docs, scores), key=lambda x: -x[1])  # tri stable : à égalité, l'ordre de la recherche
         return [
             Source(ref=i, source=d.metadata.get("source", "?"), section=d.metadata.get("section", ""),
                    score=round(float(s), 4), excerpt=d.page_content, page=d.metadata.get("page"))
