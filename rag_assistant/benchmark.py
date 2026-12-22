@@ -32,12 +32,14 @@ from . import config
 from .core import Assistant, build_llm, build_vectorstore
 from .loaders import read_manifest
 from .prompts import PROMPT_VERSION
+from .reranker import MODEL as RERANKER, file_hash
 
 QUESTIONS = config.ROOT / "eval" / "questions.jsonl"
 PROOFS = config.ROOT / "eval" / "preuves.json"
 RESULTS = config.ROOT / "results"
 KS = (1, 4, 10)
-CONFIGS = {"A": ("vector", "Vecteurs seuls"), "B": ("hybrid", "Hybride (vecteurs + BM25)")}
+CONFIGS = {"A": ("vector", "Vecteurs seuls"), "B": ("hybrid", "Hybride (vecteurs + BM25)"),
+           "C": ("vector+rerank", "Vecteurs + reranker")}
 
 
 # --- Récupération -------------------------------------------------------------
@@ -189,9 +191,11 @@ def environment(vectorstore, mode: str) -> dict:
     digests = {m["name"]: m["digest"][:12] for m in _ollama("/api/tags")["models"]}
     tag = lambda m: m if ":" in m else f"{m}:latest"  # noqa: E731
     git = lambda *a: subprocess.run(["git", *a], cwd=config.ROOT, capture_output=True, text=True).stdout.strip()  # noqa: E731
+    reranker = {"reranker": {"nom": RERANKER, "empreinte": file_hash(config.RERANKER_DIR / "model.onnx")[:12]}} \
+        if mode.endswith("+rerank") else {}
     return {
         "modeles": {role: {"nom": m, "empreinte": digests.get(tag(m))} for role, m in
-                    {"llm": config.LLM_MODEL, "plongements": config.EMBED_MODEL, "juge": config.JUDGE_MODEL}.items()},
+                    {"llm": config.LLM_MODEL, "plongements": config.EMBED_MODEL, "juge": config.JUDGE_MODEL}.items()} | reranker,
         "configuration": {"mode": mode, "top_k": config.TOP_K, "candidats": config.CANDIDATES,
                           "chunk_size": config.CHUNK_SIZE, "chunk_overlap": config.CHUNK_OVERLAP,
                           "min_relevance": config.MIN_RELEVANCE, "ef_search": config.EF_SEARCH or 100, "temperature": 0, "num_ctx": config.LLM_NUM_CTX,
@@ -200,7 +204,8 @@ def environment(vectorstore, mode: str) -> dict:
         "questions_sha256": _sha(QUESTIONS),
         "preuves_sha256": _sha(PROOFS),
         "versions": {"python": platform.python_version(), "ollama": _ollama("/api/version")["version"],
-                     **{p: version(p) for p in ("langchain-core", "langchain-chroma", "langchain-ollama", "chromadb", "rank-bm25")}},
+                     **{p: version(p) for p in ("langchain-core", "langchain-chroma", "langchain-ollama", "chromadb", "rank-bm25",
+                                             "onnxruntime", "tokenizers")}},
         "commit": git("rev-parse", "--short", "HEAD"),
         "code_modifie": bool(git("status", "--porcelain", "--", "rag_assistant", "finance.env", "eval")),
     }
