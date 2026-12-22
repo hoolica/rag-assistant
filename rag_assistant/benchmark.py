@@ -37,7 +37,7 @@ QUESTIONS = config.ROOT / "eval" / "questions.jsonl"
 PROOFS = config.ROOT / "eval" / "preuves.json"
 RESULTS = config.ROOT / "results"
 KS = (1, 4, 10)
-CONFIGS = {"A": ("vector", "Recherche vectorielle seule")}
+CONFIGS = {"A": ("vector", "Vecteurs seuls"), "B": ("hybrid", "Hybride (vecteurs + BM25)")}
 
 
 # --- Récupération -------------------------------------------------------------
@@ -78,7 +78,7 @@ def rescore_file(path: Path) -> Path:
     report = json.loads(path.read_text(encoding="utf-8"))
     items = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
     facts, companies = _load_facts(items)
-    assistant = Assistant(build_vectorstore(), None)
+    assistant = Assistant(build_vectorstore(), None, mode=CONFIGS[report["config"]][0])
     for r in report["questions"]:
         if "recuperation" not in r:
             continue
@@ -194,13 +194,13 @@ def environment(vectorstore, mode: str) -> dict:
                     {"llm": config.LLM_MODEL, "plongements": config.EMBED_MODEL, "juge": config.JUDGE_MODEL}.items()},
         "configuration": {"mode": mode, "top_k": config.TOP_K, "candidats": config.CANDIDATES,
                           "chunk_size": config.CHUNK_SIZE, "chunk_overlap": config.CHUNK_OVERLAP,
-                          "min_relevance": config.MIN_RELEVANCE, "temperature": 0, "num_ctx": config.LLM_NUM_CTX,
+                          "min_relevance": config.MIN_RELEVANCE, "ef_search": config.EF_SEARCH or 100, "temperature": 0, "num_ctx": config.LLM_NUM_CTX,
                           "prompt": PROMPT_VERSION},
         "index": {"morceaux": vectorstore._collection.count()},
         "questions_sha256": _sha(QUESTIONS),
         "preuves_sha256": _sha(PROOFS),
         "versions": {"python": platform.python_version(), "ollama": _ollama("/api/version")["version"],
-                     **{p: version(p) for p in ("langchain-core", "langchain-chroma", "langchain-ollama", "chromadb")}},
+                     **{p: version(p) for p in ("langchain-core", "langchain-chroma", "langchain-ollama", "chromadb", "rank-bm25")}},
         "commit": git("rev-parse", "--short", "HEAD"),
         "code_modifie": bool(git("status", "--porcelain", "--", "rag_assistant", "finance.env", "eval")),
     }
@@ -212,7 +212,7 @@ def run(letters: list[str]) -> list[Path]:
         raise SystemExit("Des questions ne sont pas validées : relire eval/questions_a_valider.md d'abord.")
     facts, companies = _load_facts(items)
     vs, llm = build_vectorstore(), build_llm()
-    assistants = {c: Assistant(vs, llm) for c in letters}
+    assistants = {c: Assistant(vs, llm, mode=CONFIGS[c][0]) for c in letters}
     rows: dict[str, list[dict]] = {c: [] for c in letters}
     for a in assistants.values():
         a.ask("De quoi parlent ces rapports ?")  # chauffe : chargement des modèles, hors mesure
