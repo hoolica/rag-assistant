@@ -213,11 +213,18 @@ def run(letters: list[str]) -> list[Path]:
     facts, companies = _load_facts(items)
     vs, llm = build_vectorstore(), build_llm()
     assistants = {c: Assistant(vs, llm, mode=CONFIGS[c][0]) for c in letters}
-    rows: dict[str, list[dict]] = {c: [] for c in letters}
+    # Chaque réponse est écrite aussitôt : une mesure interrompue reprend où elle s'est arrêtée. Le nom du
+    # brouillon dépend du code, des réglages et des questions : s'ils changent, on repart de zéro.
+    envs = {c: environment(vs, CONFIGS[c][0]) for c in letters}
+    draft = RESULTS / f".partiel-{hashlib.sha256(json.dumps(envs, sort_keys=True).encode()).hexdigest()[:12]}.jsonl"
+    RESULTS.mkdir(exist_ok=True)
+    rows, resumed = _read_draft(draft, letters)
     for a in assistants.values():
         a.ask("De quoi parlent ces rapports ?")  # chauffe : chargement des modèles, hors mesure
     # Configurations entrelacées, question par question : la charge de la machine les touche toutes pareil.
     for n, it in enumerate(items):
+        if all(it["id"] in rows[c] for c in letters):
+            continue
         for c in letters[n % len(letters):] + letters[:n % len(letters)]:
             ans = assistants[c].ask(it["question"])
             top = assistants[c].retrieve(it["question"], k=max(KS))
@@ -228,22 +235,46 @@ def run(letters: list[str]) -> list[Path]:
             if it["sources"]:
                 row["recuperation"] = retrieval_scores(
                     facts[it["id"]], [(s.source, companies[s.source], s.excerpt) for s in top])
-            rows[c].append(row)
+            rows[c][it["id"]] = row
+        with draft.open("a", encoding="utf-8") as f:  # la question entière, pour garder les configurations comparables
+            f.write(json.dumps({c: rows[c][it["id"]] for c in letters}, ensure_ascii=False) + "\n")
         print(f"\r{n + 1}/{len(items)} questions", end="", flush=True)
     print()
     paths = []
-    RESULTS.mkdir(exist_ok=True)
     stamp = datetime.now()
     # Le juge passe à la fin : deux gros modèles en mémoire en même temps fausseraient les latences.
     for c in letters:
         report = {"date": stamp.isoformat(timespec="seconds"), "config": c, "description": CONFIGS[c][1],
-                  **environment(vs, CONFIGS[c][0]), "mesures": summarize(rows[c]), "questions": rows[c]}
+                  **envs[c], "reprises": resumed, "mesures": summarize(list(rows[c].values())),
+                  "questions": list(rows[c].values())}
         path = RESULTS / f"{stamp:%Y%m%d-%H%M%S}_{c}.json"
         _save(path, report)  # avant le juge : s'il plante, les réponses et les latences sont conservées
         paths.append(path)
+    draft.unlink()
     for path in paths:
         judge_file(path)
     return paths
+
+
+def _read_draft(draft: Path, letters: list[str]) -> tuple[dict[str, dict[str, dict]], int]:
+    """Réponses déjà obtenues (config → question → ligne) et nombre de reprises, noté dans les résultats."""
+    rows: dict[str, dict[str, dict]] = {c: {} for c in letters}
+    if not draft.exists():
+        return rows, 0
+    resumed = 1
+    for line in draft.read_text(encoding="utf-8").splitlines():
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:  # ligne coupée par un arrêt brutal : la question sera refaite
+            continue
+        if "reprise" in entry:
+            resumed += 1
+            continue
+        for c in letters:
+            rows[c][entry[c]["id"]] = entry[c]
+    with draft.open("a", encoding="utf-8") as f:
+        f.write('\n{"reprise": true}\n')
+    return rows, resumed
 
 
 def _save(path: Path, report: dict) -> None:
