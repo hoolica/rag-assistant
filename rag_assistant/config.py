@@ -38,6 +38,9 @@ CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "800"))        # caractères par morcea
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "120"))  # chevauchement pour ne pas couper une idée en deux
 TOP_K = int(os.getenv("TOP_K", "4"))                    # nombre de morceaux envoyés au LLM
 CANDIDATES = int(os.getenv("CANDIDATES", "20"))         # morceaux examinés avant de garder les TOP_K meilleurs
+# Précision de la recherche approchée de Chroma (HNSW). 0 : réglage de Chroma (100). Sur un gros index, 100 laisse
+# passer quelques-uns des meilleurs morceaux, et pas toujours les mêmes d'une exécution à l'autre.
+EF_SEARCH = int(os.getenv("EF_SEARCH", "0"))
 PROMPT_PROFILE = os.getenv("PROMPT_PROFILE", "mes-papiers")  # mes-papiers | finance
 # Score de pertinence minimal (similarité cosinus, 0 à 1). Sous ce seuil, le morceau est ignoré ;
 # si aucun morceau ne passe, l'assistant répond qu'il ne sait pas, sans appeler le LLM.
