@@ -85,15 +85,19 @@ def split(docs: list[Document], chunk_size: int | None = None, chunk_overlap: in
     return chunks
 
 
+def read_manifest(manifest: Path | str) -> list[dict]:
+    with Path(manifest).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def read_labels(manifest: Path | str) -> dict[str, str]:
     """Inventaire du corpus → {fichier: « Metro, rapport annuel 2025 »}."""
     quarters = {"T1": "premier", "T2": "deuxième", "T3": "troisième", "T4": "quatrième"}
     labels = {}
-    with Path(manifest).open(encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            label = f"{row['entreprise']}, {row['type']} {row['periode']}"
-            quarter = quarters.get(row["periode"][:2])
-            labels[row["fichier"]] = f"{label} ({quarter} trimestre)" if quarter else label
+    for row in read_manifest(manifest):
+        label = f"{row['entreprise']}, {row['type']} {row['periode']}"
+        quarter = quarters.get(row["periode"][:2])
+        labels[row["fichier"]] = f"{label} ({quarter} trimestre)" if quarter else label
     return labels
 
 

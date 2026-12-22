@@ -2,21 +2,32 @@ import pytest
 
 from rag_assistant import benchmark as b
 
-ITEM = {"sources": [
-    {"document": "a.pdf", "page": 3, "autres_pages": [{"document": "a.pdf", "page": 9}]},
-    {"document": "b.pdf", "page": 5, "autres_pages": []}]}
+FACTS = [{"entreprise": "Metro", "motifs": ["[Vv]entes", r"(?<!\d)22 006,7"]},
+         {"entreprise": "CGI", "motifs": [r"94 000"], "documents": ["cgi_2025.pdf"]}]
+GOOD = ("metro_2025.pdf", "Metro", "Ventes\n22\u00a0006,7 21 219,9")
+WRONG_VALUE = ("metro_2024.pdf", "Metro", "Ventes 21 219,9")
 
 
 def test_retrieval_scores_rank_hit_and_coverage():
-    s = b.retrieval_scores(ITEM, [("x.pdf", 1), ("a.pdf", 9), ("a.pdf", 4), ("x.pdf", 2), ("b.pdf", 5)])
+    s = b.retrieval_scores(FACTS, [WRONG_VALUE, GOOD, WRONG_VALUE, WRONG_VALUE, ("cgi_2025.pdf", "CGI", "94 000 employés")])
     assert s["rang"] == 2 and s["rr"] == 0.5
     assert (s["hit@1"], s["hit@4"], s["hit@10"]) == (False, True, True)
     assert (s["couverture@4"], s["couverture@10"]) == (0.5, 1.0)
 
 
-def test_wrong_page_or_beyond_rank_10_does_not_count():
-    s = b.retrieval_scores(ITEM, [("a.pdf", 4)] * 10 + [("a.pdf", 3)])
-    assert s["rang"] is None and s["rr"] == 0 and not s["hit@10"]
+def test_wrong_company_wrong_period_or_beyond_rank_10_does_not_count():
+    other = ("dollarama_2025.pdf", "Dollarama", GOOD[2])
+    period = ("cgi_2023.pdf", "CGI", "94 000 employés")
+    s = b.retrieval_scores(FACTS, [other, period] * 5 + [GOOD])
+    assert s["rang"] is None and s["rr"] == 0 and not s["hit@10"] and s["couverture@10"] == 0
+
+
+def test_every_answerable_question_has_accepted_forms():
+    items = [b.json.loads(line) for line in b.QUESTIONS.read_text(encoding="utf-8").splitlines()]
+    facts = b.json.loads(b.PROOFS.read_text(encoding="utf-8"))
+    assert {it["id"] for it in items if it["sources"]} == set(facts)
+    for f in (f for fs in facts.values() for f in fs):
+        assert f["motifs"] and all(b.re.compile(m) for m in f["motifs"])
 
 
 def _row(cat, answered, verdict=None, hit=True, ms=1000):
