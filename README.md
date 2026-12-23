@@ -38,6 +38,7 @@ The code is in `rag_assistant/`; start with `core.py`.
 
 - Only the search method changes: same chunks, embeddings, LLM, prompt and questions.
 - A passage is good if it contains the answer, for the right company. **I changed this rule after seeing A's first results:** I first required a specific page, but reports repeat the same facts on several pages. The first result file is kept.
+- Raw results are in `results/`. Report excerpts were removed before publishing, since they belong to the companies; each passage is still identified by document and page.
 - Answers are graded by a local judge, `gemma3:4b`. I also graded 20 answers by hand (5 per configuration, picked at random), without seeing the configuration or the judge's verdict: we agreed on **18 out of 20**. The judge was once too strict and once too lenient. Details: [results/correction_humaine.json](results/correction_humaine.json).
 
 ## Try it
