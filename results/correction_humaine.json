@@ -1,0 +1,158 @@
+{
+  "graine": 2026,
+  "regle": "5 réponses par configuration, tirées au hasard parmi les réponses données aux 40 questions couvertes, sans doublon",
+  "fichiers": {
+    "A": "20261221-235347_A.json",
+    "B": "20261221-235347_B.json",
+    "C": "20261222-010148_C.json",
+    "D": "20261222-015258_D.json"
+  },
+  "cas": [
+    {
+      "numero": 1,
+      "config": "D",
+      "id": "q25",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 2,
+      "config": "D",
+      "id": "q09",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 3,
+      "config": "D",
+      "id": "q14",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 4,
+      "config": "A",
+      "id": "q17",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 5,
+      "config": "B",
+      "id": "q08",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 6,
+      "config": "B",
+      "id": "q33",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 7,
+      "config": "A",
+      "id": "q06",
+      "humain": true,
+      "juge": false
+    },
+    {
+      "numero": 8,
+      "config": "A",
+      "id": "q10",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 9,
+      "config": "C",
+      "id": "q07",
+      "humain": false,
+      "juge": true
+    },
+    {
+      "numero": 10,
+      "config": "A",
+      "id": "q35",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 11,
+      "config": "B",
+      "id": "q37",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 12,
+      "config": "C",
+      "id": "q10",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 13,
+      "config": "D",
+      "id": "q18",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 14,
+      "config": "C",
+      "id": "q13",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 15,
+      "config": "B",
+      "id": "q03",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 16,
+      "config": "C",
+      "id": "q14",
+      "humain": true,
+      "juge": true
+    },
+    {
+      "numero": 17,
+      "config": "B",
+      "id": "q17",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 18,
+      "config": "A",
+      "id": "q13",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 19,
+      "config": "D",
+      "id": "q08",
+      "humain": false,
+      "juge": false
+    },
+    {
+      "numero": 20,
+      "config": "C",
+      "id": "q08",
+      "humain": false,
+      "juge": false
+    }
+  ],
+  "critere": "exactitude",
+  "correcteur": "auteur du projet, sans voir la configuration ni l'avis du juge",
+  "accord": [
+    18,
+    20
+  ]
+}
