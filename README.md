@@ -6,7 +6,7 @@ Everything runs on a laptop with open-source models: no API key, no cost, and no
 
 ## Results
 
-50 questions: 40 with an answer in the reports, 10 without.
+50 questions, asked in French: 40 with an answer in the reports, 10 without. See the [list with English translations](eval/questions.md).
 
 | | A. Vectors | B. Vectors + keywords | C. Vectors + reranker | D. All three |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Everything runs on a laptop with open-source models: no API key, no cost, and no
 | Correct answers (LLM judge) | 11/40 | 11/40 | 13/40 | **16/40** |
 | Correct refusals | 10/10 | 10/10 | 10/10 | 10/10 |
 
-Full table with confidence intervals: [results/comparatif.md](results/comparatif.md) (in French).
+Full table with confidence intervals: [results/comparison.md](results/comparison.md).
 
 **What I learned**
 

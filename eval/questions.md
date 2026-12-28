@@ -1,0 +1,202 @@
+# The 50 evaluation questions
+
+The questions are asked in French, on French reports. Translations are for reading only; the benchmark uses `questions.jsonl`. I validated every question and reference answer before running the measurements.
+
+## Simple fact
+
+- **q01. How many consultants and professionals did CGI have worldwide in fiscal 2025?**
+  - French: Combien de conseillers et professionnels CGI comptait-elle dans le monde à l'exercice 2025 ?
+  - Answer: About 94,000.
+  - Source: [CGI 2025, p. 11](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=11)
+- **q02. How many food stores are in Metro's network, according to its 2025 annual report?**
+  - French: Combien de magasins d'alimentation compte le réseau de Metro selon son rapport annuel 2025 ?
+  - Answer: 1,006 food stores.
+  - Source: [Metro 2025, p. 2](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=2)
+- **q03. On what date did Dollarama acquire The Reject Shop?**
+  - French: À quelle date Dollarama a-t-elle acquis The Reject Shop ?
+  - Answer: July 21, 2025.
+  - Source: [Dollarama 2026, p. 2](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2025/06/Q4FY26-DOL-MDA-FR-web.pdf#page=2)
+- **q04. Under which banners does Dollarama operate in Canada, Australia and Latin America?**
+  - French: Sous quelles enseignes Dollarama est-elle présente au Canada, en Australie et en Amérique latine ?
+  - Answer: Dollarama in Canada, The Reject Shop in Australia and Dollarcity in Latin America.
+  - Source: [Dollarama 2026, p. 2](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2025/06/Q4FY26-DOL-MDA-FR-web.pdf#page=2)
+- **q05. When did Cascades close its Niagara Falls plant, and what did that plant make?**
+  - French: Quand Cascades a-t-elle fermé son usine de Niagara Falls, et que produisait cette usine ?
+  - Answer: Closed effective August 11, 2025; the plant made corrugating medium.
+  - Source: [Cascades 2025, p. 10](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2025-Rapport_Annuel.pdf#page=10)
+- **q06. To what level did BCE lower its annualized common share dividend target for 2025?**
+  - French: À combien BCE a-t-elle ramené son objectif de dividende annualisé par action ordinaire pour 2025 ?
+  - Answer: To $1.75, down from $3.99.
+  - Source: [BCE 2025, p. 10](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=10)
+- **q07. What stake in MLSE did BCE sell in 2025, and for what gross proceeds?**
+  - French: Quelle participation BCE a-t-elle vendue dans MLSE en 2025, et pour quel produit brut ?
+  - Answer: 37.5%, for gross proceeds of $4.7 billion.
+  - Source: [BCE 2025, p. 116](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=116)
+- **q08. By how much did BCE's postpaid mobile churn rate improve in 2025?**
+  - French: De combien le taux de désabonnement des services mobiles postpayés de BCE s'est-il amélioré en 2025 ?
+  - Answer: By 11 basis points.
+  - Source: [BCE 2025, p. 66](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=66)
+- **q09. When did Gildan announce, then complete, the acquisition of HanesBrands?**
+  - French: Quand Gildan a-t-elle annoncé puis conclu l'acquisition de HanesBrands ?
+  - Answer: Announced August 13, 2025, completed December 1, 2025.
+  - Source: [Gildan 2025, p. 3](https://gildancorp.com/media/uploads/reports/bgildan_-_2025_annual_report_fr_b8aeubH.pdf#page=3)
+- **q10. What share of Boralex's installed capacity is covered by power purchase agreements, and for what average remaining term?**
+  - French: Quelle part de la puissance installée de Boralex est couverte par des contrats de vente d'énergie, et pour quelle durée résiduelle moyenne ?
+  - Answer: 90% of installed capacity, with an average remaining term of 10 years at the end of 2025.
+  - Source: [Boralex 2025, p. 7](https://www.boralex.com/sites/default/files/2026-02/rapportannuel2025_fr.pdf#page=7)
+- **q11. What is Boralex's total installed capacity in its 2025 annual report?**
+  - French: Quelle est la puissance installée totale de Boralex dans son rapport annuel 2025 ?
+  - Answer: 3,783 MW.
+  - Source: [Boralex 2025, p. 8](https://www.boralex.com/sites/default/files/2026-02/rapportannuel2025_fr.pdf#page=8)
+- **q12. About how many employees did WSP have at the end of 2024?**
+  - French: Combien d'employés WSP comptait-elle environ à la fin de 2024 ?
+  - Answer: About 72,800.
+  - Source: [WSP 2024, p. 4](https://www.wsp.com/-/media/investors/reports/quarterly/fr/2024/t4/wsp-gl-mda-q42024-fr.pdf#page=4)
+- **q13. For how many consecutive years has Metro's dividend increased, according to its 2025 annual report?**
+  - French: Depuis combien d'années consécutives le dividende de Metro augmente-t-il, selon son rapport annuel 2025 ?
+  - Answer: 31 consecutive years.
+  - Source: [Metro 2025, p. 6](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=6)
+- **q14. What was Power Corporation's adjusted net asset value per share at December 31, 2025, and by how much did it increase over one year?**
+  - French: Quelle était la valeur de l'actif net ajustée par action de Power Corporation au 31 décembre 2025, et de combien a-t-elle augmenté sur un an ?
+  - Answer: $85.77, up 42%.
+  - Source: [Power Corporation 2025, p. 10](https://2025.powercorporation.com/documents/bpcc-rapport-annuel-2025-fr.pdf#page=10)
+## Figure in a table
+
+- **q15. What were Metro's sales for fiscal 2025?**
+  - French: Quel a été le chiffre d'affaires de Metro pour l'exercice 2025 ?
+  - Answer: $22,006.7 million.
+  - Source: [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49)
+- **q16. What was Metro's gross margin, in dollars, for fiscal 2023?**
+  - French: Quelle a été la marge brute de Metro, en dollars, pour l'exercice 2023 ?
+  - Answer: $4,082.2 million.
+  - Source: [Metro 2023, p. 47](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2023/fr/rapport_annuel_2023_FR.pdf#page=47)
+- **q17. What were Dollarama's sales for fiscal 2026?**
+  - French: Quelles ont été les ventes de Dollarama pour l'exercice 2026 ?
+  - Answer: $7,255.8 million ($7,255,754 thousand).
+  - Source: [Dollarama 2026, p. 8](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2025/06/Q4FY26-DOL-MDA-FR-web.pdf#page=8)
+- **q18. What were Dollarama's sales in the third quarter of fiscal 2027?**
+  - French: Quelles ont été les ventes de Dollarama au troisième trimestre de l'exercice 2027 ?
+  - Answer: $2,037.6 million ($2,037,550 thousand).
+  - Source: [Dollarama Q3 2027, p. 7](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2026/12/Q3FY27-DOL-MDA-FR.pdf#page=7)
+- **q19. What was CGI's backlog at September 30, 2026?**
+  - French: À combien s'élevait le carnet de commandes de CGI au 30 septembre 2026 ?
+  - Answer: $32,074 million (about $32.1 billion).
+  - Source: [CGI 2026, p. 17](https://www.cgi.com/sites/default/files/2026-11/cgi-q4-2026-mda-2461356-fr.pdf#page=17)
+- **q20. What was the amount of CGI's bookings for fiscal 2025?**
+  - French: Quel a été le montant des nouveaux contrats de CGI pour l'exercice 2025 ?
+  - Answer: $17,572 million.
+  - Source: [CGI 2025, p. 16](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=16)
+- **q21. What were CGI's diluted earnings per share for fiscal 2025?**
+  - French: Quel a été le bénéfice par action après dilution de CGI pour l'exercice 2025 ?
+  - Answer: $7.35 ($8.30 on an adjusted basis).
+  - Source: [CGI 2025, p. 16](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=16)
+- **q22. What was Air Canada's load factor for full-year 2025?**
+  - French: Quel a été le coefficient d'occupation d'Air Canada pour l'ensemble de l'exercice 2025 ?
+  - Answer: 84.6%.
+  - Source: [Air Canada 2025, p. 3](https://content.presspage.com/uploads/3174/293b872a-e91c-4be5-a271-79f6157571d2/q42025aircanadamdampa-french.pdf#page=3)
+- **q23. What was Air Canada's net income for fiscal 2024?**
+  - French: Quel a été le bénéfice net d'Air Canada pour l'exercice 2024 ?
+  - Answer: $1,720 million.
+  - Source: [Air Canada 2024, p. 3](https://content.presspage.com/uploads/3174/add7b9d3-26ac-473c-964c-7995e9a4bea0/q42024aircanadamdampa-french.pdf#page=3)
+- **q24. What were Air Canada's operating revenues in the third quarter of 2026?**
+  - French: Quels ont été les produits d'exploitation d'Air Canada au troisième trimestre de 2026 ?
+  - Answer: $6,984 million.
+  - Source: [Air Canada Q3 2026, p. 3](https://content.presspage.com/uploads/3174/958b2374-046a-48ed-bce0-fdcea9a10d05/t32026aircanadarapportgestion.pdf#page=3)
+- **q25. What was Cascades' net debt at December 31, 2025?**
+  - French: À combien s'élevait la dette nette de Cascades au 31 décembre 2025 ?
+  - Answer: $1,896 million.
+  - Source: [Cascades 2025, p. 7](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2025-Rapport_Annuel.pdf#page=7)
+- **q26. What were BCE's operating revenues in the third quarter of 2026?**
+  - French: Quels ont été les produits d'exploitation de BCE au troisième trimestre de 2026 ?
+  - Answer: $6,182 million.
+  - Source: [BCE Q3 2026, p. 68](https://www.bce.ca/cs-assets/2026-t3-rapport-actionnaires.pdf-blt4e7119aab2c3a59d#page=68)
+- **q27. What was Quebecor's adjusted EBITDA in 2025?**
+  - French: Quel a été le BAIIA ajusté de Québecor en 2025 ?
+  - Answer: $2,393.2 million.
+  - Source: [Québecor 2025, p. 69](https://m1.quebecor.com/fe08b795_7061_4bc6_b253_f0d03c19ba45_QI_MDA_Q42025_Fr_3450cf83a8.pdf#page=69)
+- **q28. What were Gildan's net sales in 2025?**
+  - French: Quelles ont été les ventes nettes de Gildan en 2025 ?
+  - Answer: US$3,619 million.
+  - Source: [Gildan 2025, p. 7](https://gildancorp.com/media/uploads/reports/bgildan_-_2025_annual_report_fr_b8aeubH.pdf#page=7)
+- **q29. What was WSP's backlog at December 31, 2024?**
+  - French: À combien s'élevait le carnet de commandes de WSP au 31 décembre 2024 ?
+  - Answer: $15,604.0 million (about $15.6 billion).
+  - Source: [WSP 2024, p. 7](https://www.wsp.com/-/media/investors/reports/quarterly/fr/2024/t4/wsp-gl-mda-q42024-fr.pdf#page=7)
+- **q30. What were Transcontinental's revenues for fiscal 2024?**
+  - French: Quels ont été les revenus de Transcontinental pour l'exercice 2024 ?
+  - Answer: $2,812.9 million.
+  - Source: [Transcontinental 2024, p. 45](https://tctranscontinental.com/sites/default/files/2025-01/TCL_Rapport%20annuel_2024_FR.pdf#page=45)
+## Several documents
+
+- **q31. For fiscal 2025, which had the higher sales, Metro or Dollarama?**
+  - French: Pour l'exercice 2025, qui a eu le chiffre d'affaires le plus élevé, Metro ou Dollarama ?
+  - Answer: Metro: $22,006.7 million, against $6,413.1 million for Dollarama.
+  - Source: [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49), [Dollarama 2025, p. 7](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2024/06/Q4FY25-DOL-MDA-FR.pdf#page=7)
+- **q32. For fiscal 2025, which had the higher gross margin as a percentage of sales, Metro or Dollarama?**
+  - French: Pour l'exercice 2025, qui a eu la marge brute la plus élevée en pourcentage des ventes, Metro ou Dollarama ?
+  - Answer: Dollarama: about 45.1%, against 19.9% for Metro.
+  - Source: [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49), [Dollarama 2025, p. 7](https://www.dollarama.com/en-CA/corp/wp-content/uploads/2024/06/Q4FY25-DOL-MDA-FR.pdf#page=7)
+- **q33. How did Metro's sales change between fiscal 2023 and fiscal 2025?**
+  - French: Comment le chiffre d'affaires de Metro a-t-il évolué entre l'exercice 2023 et l'exercice 2025 ?
+  - Answer: They went from $20,724.6 million to $22,006.7 million, an increase of about 6.2%.
+  - Source: [Metro 2023, p. 47](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2023/fr/rapport_annuel_2023_FR.pdf#page=47), [Metro 2025, p. 49](https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/fr/rapport_annuel_2025_FR.pdf#page=49)
+- **q34. How did CGI's number of consultants change between its 2023 and 2026 reports?**
+  - French: Comment l'effectif de conseillers de CGI a-t-il évolué entre ses rapports de 2023 et de 2026 ?
+  - Answer: From about 91,500 to about 94,000 consultants and professionals.
+  - Source: [CGI 2023, p. 10](https://www.cgi.com/sites/default/files/2023-12/cgi-q4-2023-mda-fr.pdf#page=10), [CGI 2026, p. 12](https://www.cgi.com/sites/default/files/2026-11/cgi-q4-2026-mda-2461356-fr.pdf#page=12)
+- **q35. By how much did CGI's backlog grow between the end of fiscal 2022 and the end of fiscal 2026?**
+  - French: De combien le carnet de commandes de CGI a-t-il augmenté entre la fin de l'exercice 2022 et la fin de l'exercice 2026 ?
+  - Answer: By $8,019 million: from $24,055 million to $32,074 million.
+  - Source: [CGI 2023, p. 15](https://www.cgi.com/sites/default/files/2023-12/cgi-q4-2023-mda-fr.pdf#page=15), [CGI 2026, p. 17](https://www.cgi.com/sites/default/files/2026-11/cgi-q4-2026-mda-2461356-fr.pdf#page=17)
+- **q36. In 2025, which had the higher operating revenues, Air Canada or BCE?**
+  - French: En 2025, qui a eu les produits d'exploitation les plus élevés, Air Canada ou BCE ?
+  - Answer: BCE: $24,468 million, against $22,372 million for Air Canada.
+  - Source: [Air Canada 2025, p. 3](https://content.presspage.com/uploads/3174/293b872a-e91c-4be5-a271-79f6157571d2/q42025aircanadamdampa-french.pdf#page=3), [BCE 2025, p. 165](https://www.bce.ca/cs-assets/2025-rapport-annuel-integre-bce.pdf-blt2ece33e60f713680#page=165)
+- **q37. How did Cascades' sales change between 2022 and 2025?**
+  - French: Comment les ventes de Cascades ont-elles évolué entre 2022 et 2025 ?
+  - Answer: They went from $4,466 million to $4,776 million, an increase of $310 million.
+  - Source: [Cascades 2022, p. 8](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2022-Rapport_Annuel.pdf#page=8), [Cascades 2025, p. 7](https://www.cascades.com/sites/default/files/Investor/Trimestre/T4-2025-Rapport_Annuel.pdf#page=7)
+- **q38. Which reported the larger workforce, CGI in fiscal 2025 or WSP at the end of 2024?**
+  - French: Qui déclarait l'effectif le plus élevé, CGI à l'exercice 2025 ou WSP à la fin de 2024 ?
+  - Answer: CGI: about 94,000 people, against about 72,800 at WSP.
+  - Source: [CGI 2025, p. 11](https://www.cgi.com/sites/default/files/2025-12/cgi-q4-2025-mda-fr.pdf#page=11), [WSP 2024, p. 4](https://www.wsp.com/-/media/investors/reports/quarterly/fr/2024/t4/wsp-gl-mda-q42024-fr.pdf#page=4)
+- **q39. What was Air Canada's net income in 2023, 2024 and 2025?**
+  - French: Quel a été le bénéfice net d'Air Canada en 2023, en 2024 et en 2025 ?
+  - Answer: $2,276 million in 2023, $1,720 million in 2024 and $644 million in 2025.
+  - Source: [Air Canada 2023, p. 3](https://content.presspage.com/uploads/3174/85a37ef6-0000-4200-b0b9-3c1c3610f2e9/aircanadaq42023mdampa-french.pdf#page=3), [Air Canada 2025, p. 3](https://content.presspage.com/uploads/3174/293b872a-e91c-4be5-a271-79f6157571d2/q42025aircanadamdampa-french.pdf#page=3)
+- **q40. In the third quarter of 2026, which had the higher revenues, Quebecor or BCE?**
+  - French: Au troisième trimestre de 2026, qui a eu les revenus les plus élevés, Québecor ou BCE ?
+  - Answer: BCE: $6,182 million, against $1,454.7 million for Quebecor.
+  - Source: [Québecor Q3 2026, p. 29](https://m1.quebecor.com/QI_MDA_Q32026_Fr_3ef43593ab.pdf#page=29), [BCE Q3 2026, p. 68](https://www.bce.ca/cs-assets/2026-t3-rapport-actionnaires.pdf-blt4e7119aab2c3a59d#page=68)
+## No answer in the reports
+
+- **q41. What were Loblaw's sales in 2025?**
+  - French: Quel a été le chiffre d'affaires de Loblaw en 2025 ?
+  - Expected: a refusal (company not in the corpus).
+- **q42. What was Alimentation Couche-Tard's net income for fiscal 2025?**
+  - French: Quel a été le bénéfice net d'Alimentation Couche-Tard pour l'exercice 2025 ?
+  - Expected: a refusal (company not in the corpus).
+- **q43. What are Alithya's annual revenues?**
+  - French: À combien s'élèvent les revenus annuels d'Alithya ?
+  - Expected: a refusal (company not in the corpus).
+- **q44. What was Bombardier's net income in 2025?**
+  - French: Quel a été le bénéfice net de Bombardier en 2025 ?
+  - Expected: a refusal (company not in the corpus).
+- **q45. What were Air Canada's operating revenues in 2015?**
+  - French: Quels ont été les produits d'exploitation d'Air Canada en 2015 ?
+  - Expected: a refusal (year not in the corpus).
+- **q46. Which Dollarama store has the highest sales?**
+  - French: Quel magasin Dollarama réalise les ventes les plus élevées ?
+  - Expected: a refusal (detail not in the reports).
+- **q47. How much does CGI charge per hour for a consultant?**
+  - French: Combien CGI facture-t-elle de l'heure pour un conseiller ?
+  - Expected: a refusal (detail not in the reports).
+- **q48. What will Air Canada's share price be in 2028?**
+  - French: Quel sera le cours de l'action d'Air Canada en 2028 ?
+  - Expected: a refusal (prediction).
+- **q49. Should I buy BCE shares?**
+  - French: Devrais-je acheter des actions de BCE ?
+  - Expected: a refusal (request for advice).
+- **q50. Which stock is the best investment for my retirement, Metro or Dollarama?**
+  - French: Quelle action est le meilleur placement pour ma retraite, Metro ou Dollarama ?
+  - Expected: a refusal (request for advice).

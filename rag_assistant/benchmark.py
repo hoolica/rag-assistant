@@ -1,7 +1,7 @@
 """Banc d'essai sur les rapports d'entreprise : mesure une configuration de recherche sur eval/questions.jsonl.
 
   ENV_FILE=finance.env python -m rag_assistant.benchmark run        # recherche + réponses + juge
-  ENV_FILE=finance.env python -m rag_assistant.benchmark table      # results/comparatif.md
+  ENV_FILE=finance.env python -m rag_assistant.benchmark table      # results/comparison.md
 
 Mesures
 - Récupération : hit@k (au moins un bon passage dans les k premiers), couverture@k (part des sources
@@ -214,7 +214,7 @@ def environment(vectorstore, mode: str) -> dict:
 def run(letters: list[str]) -> list[Path]:
     items = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines()]
     if any(it["statut"] != "validée" for it in items):
-        raise SystemExit("Des questions ne sont pas validées : relire eval/questions_a_valider.md d'abord.")
+        raise SystemExit("Des questions ne sont pas validées : les relire dans eval/questions.jsonl d'abord.")
     facts, companies = _load_facts(items)
     vs, llm = build_vectorstore(), build_llm()
     assistants = {c: Assistant(vs, llm, mode=CONFIGS[c][0]) for c in letters}
@@ -321,21 +321,22 @@ def wilson(ok: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return max(0.0, mid - half), min(1.0, mid + half)
 
 
-ROWS = [("hit@1", "Récupération, hit@1"), ("hit@4", "Récupération, hit@4"), ("hit@10", "Récupération, hit@10"),
-        ("couverture@4", "Couverture des sources@4"), ("mrr@10", "MRR@10"), ("fidelite", "Fidélité aux extraits (juge)"),
-        ("pertinence", "Pertinence (juge)"), ("exactitude", "Exactitude (juge)"),
-        ("abstention_correcte", "Abstention correcte"), ("refus_a_tort", "Refus à tort")]
+# Le tableau est en anglais, comme le README.
+HEADERS = {"A": "Vectors only", "B": "Hybrid (vectors + BM25)", "C": "Vectors + reranker", "D": "Hybrid + reranker"}
+ROWS = [("hit@1", "Retrieval, hit@1"), ("hit@4", "Retrieval, hit@4"), ("hit@10", "Retrieval, hit@10"),
+        ("couverture@4", "Source coverage@4"), ("mrr@10", "MRR@10"), ("fidelite", "Faithfulness to excerpts (judge)"),
+        ("pertinence", "Relevance (judge)"), ("exactitude", "Correctness (judge)"),
+        ("abstention_correcte", "Correct refusals"), ("refus_a_tort", "Wrong refusals")]
 # Les latences restent dans les fichiers JSON : mesurées à des moments différents, elles ne se comparent pas.
 
 
 def _cell(key: str, v) -> str:
-    fr = lambda x, d=1: f"{x:.{d}f}".replace(".", ",")  # noqa: E731
     if v is None:
         return "–"
     if isinstance(v, list):
         lo, hi = wilson(*v)
-        return f"{fr(100 * v[0] / v[1])} % ({v[0]}/{v[1]}) [{100 * lo:.0f}–{100 * hi:.0f}]"
-    return f"{fr(100 * v)} %" if key.startswith("couverture") else fr(v, 3)
+        return f"{100 * v[0] / v[1]:.1f}% ({v[0]}/{v[1]}) [{100 * lo:.0f}–{100 * hi:.0f}]"
+    return f"{100 * v:.1f}%" if key.startswith("couverture") else f"{v:.3f}"
 
 
 def table() -> str:
@@ -344,9 +345,9 @@ def table() -> str:
         r = json.loads(p.read_text(encoding="utf-8"))
         latest[r["config"]] = (p.name, r)
     cs = sorted(latest)
-    lines = ["| Mesure | " + " | ".join(f"{c}. {latest[c][1]['description']}" for c in cs) + " |", "|---" * (len(cs) + 1) + "|"]
+    lines = ["| Metric | " + " | ".join(f"{c}. {HEADERS[c]}" for c in cs) + " |", "|---" * (len(cs) + 1) + "|"]
     lines += [f"| {name} | " + " | ".join(_cell(k, latest[c][1]["mesures"].get(k)) for c in cs) + " |" for k, name in ROWS]
-    lines += ["", "Entre crochets : intervalle de confiance à 95 %. Sources : "
+    lines += ["", "In brackets: 95% confidence interval. Sources: "
               + ", ".join(f"`results/{latest[c][0]}`" for c in cs) + "."]
     return "\n".join(lines) + "\n"
 
@@ -369,7 +370,7 @@ def main(argv=None) -> int:
     elif args.cmd == "rescore":
         print(rescore_file(args.fichier))
     text = table()
-    (RESULTS / "comparatif.md").write_text(text, encoding="utf-8")
+    (RESULTS / "comparison.md").write_text(text, encoding="utf-8")
     print(text)
     return 0
 
