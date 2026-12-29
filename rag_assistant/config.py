@@ -42,7 +42,8 @@ CANDIDATES = int(os.getenv("CANDIDATES", "20"))         # morceaux examinés ava
 # passer quelques-uns des meilleurs morceaux, et pas toujours les mêmes d'une exécution à l'autre.
 EF_SEARCH = int(os.getenv("EF_SEARCH", "0"))
 # vector | hybrid (vecteurs + mots-clés BM25) ; « +rerank » ajoute un reclassement : vector+rerank, hybrid+rerank
-SEARCH_MODE = os.getenv("SEARCH_MODE", "vector")
+# Par défaut, la meilleure configuration mesurée (D, results/comparison.md). « vector » évite de télécharger le reranker.
+SEARCH_MODE = os.getenv("SEARCH_MODE", "hybrid+rerank")
 RERANKER_DIR = Path(os.getenv("RERANKER_DIR", ROOT / "models" / "reranker"))  # python -m rag_assistant.reranker
 PROMPT_PROFILE = os.getenv("PROMPT_PROFILE", "mes-papiers")  # mes-papiers | finance
 # Score de pertinence minimal (similarité cosinus, 0 à 1). Sous ce seuil, le morceau est ignoré ;

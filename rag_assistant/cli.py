@@ -23,12 +23,13 @@ def cmd_ingest(args) -> int:
 
 
 def cmd_ask(args) -> int:
-    a = Assistant(build_vectorstore(), build_llm()).ask(args.question)
+    assistant = Assistant(build_vectorstore(), build_llm())
+    a = assistant.ask(args.question)
     print(f"\n{a.answer}\n")
     for s in a.sources:
         where = s.source + (f" › {s.section}" if s.section else "")
-        print(f"  [{s.ref}] {where}  (pertinence {s.score:.2f})")
-    print(f"\n  {a.latency_ms} ms · {a.model} · {a.prompt_version}" + ("" if a.llm_called else " · LLM non appelé"))
+        print(f"  [{s.ref}] {where}  (score {s.score:.2f})")
+    print(f"\n  {a.latency_ms} ms · {a.model} · {assistant.mode}" + ("" if a.llm_called else " · LLM non appelé"))
     return 0
 
 
@@ -59,7 +60,10 @@ def main(argv=None) -> int:
     a.set_defaults(func=cmd_ask)
     sub.add_parser("eval").set_defaults(func=cmd_eval)
     args = p.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except FileNotFoundError as e:  # par exemple le reranker pas encore téléchargé : le message dit quoi lancer
+        sys.exit(str(e))
 
 
 if __name__ == "__main__":

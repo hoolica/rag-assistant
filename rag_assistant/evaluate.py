@@ -50,7 +50,7 @@ def run_eval(assistant: Assistant, questions_path: Path = QUESTIONS) -> dict:
     return {
         "date": datetime.now().isoformat(timespec="seconds"),
         "llm": config.LLM_MODEL, "embeddings": config.EMBED_MODEL, "prompt_version": PROMPT_VERSION,
-        "top_k": assistant.top_k, "min_relevance": assistant.min_relevance,
+        "search_mode": assistant.mode, "top_k": assistant.top_k, "min_relevance": assistant.min_relevance,
         "chunk_size": config.CHUNK_SIZE, "chunk_overlap": config.CHUNK_OVERLAP,
         "metrics": {
             "retrieval_hit_rate": pct([r["retrieval_hit"] for r in ans_rows]),

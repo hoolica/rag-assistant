@@ -52,6 +52,12 @@ class ExplodingLLM(FakeListChatModel):
         raise AssertionError("Le LLM n'aurait pas dû être appelé")
 
 
+@pytest.fixture(autouse=True)
+def vector_search_by_default(monkeypatch):
+    """Les tests n'ont pas le reranker (490 Mo) : ceux qui portent sur un autre mode le demandent."""
+    monkeypatch.setattr(config, "SEARCH_MODE", "vector")
+
+
 @pytest.fixture
 def docs_dir(tmp_path):
     d = tmp_path / "docs"

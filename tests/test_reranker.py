@@ -1,3 +1,7 @@
+import os
+import subprocess
+import sys
+
 import pytest
 
 from rag_assistant.core import Assistant, Indexer
@@ -49,3 +53,11 @@ def test_hybrid_candidates_are_all_reranked(docs_dir, vectorstore, monkeypatch):
 def test_missing_model_says_how_to_get_it(tmp_path):
     with pytest.raises(FileNotFoundError, match="python -m rag_assistant.reranker"):
         Reranker(tmp_path)
+
+
+def test_best_measured_configuration_is_the_default(tmp_path):
+    env = {k: v for k, v in os.environ.items() if k != "SEARCH_MODE"} | {"ENV_FILE": str(tmp_path / "vide.env")}
+    (tmp_path / "vide.env").touch()
+    code = "from rag_assistant import config; print(config.SEARCH_MODE)"
+    out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "hybrid+rerank"
