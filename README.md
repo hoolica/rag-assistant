@@ -4,6 +4,10 @@ A local assistant that answers questions about documents in French, cites its so
 
 Everything runs on a laptop with open-source models: no API key, no cost, and no document leaves the computer.
 
+![Terminal session: questions asked in French, an answer with its source, and a refusal](docs/demo.svg)
+
+*A real session on the 50 reports ([text version](docs/demo.txt)). "About how many employees did WSP have at the end of 2024?" gets the right figure, with its source page. "Should I buy BCE shares?" gets a refusal: "I can't find this information in your documents."*
+
 ## Results
 
 50 questions, asked in French: 40 with an answer in the reports, 10 without. See the [list with English translations](eval/questions.md).
@@ -18,6 +22,10 @@ Everything runs on a laptop with open-source models: no API key, no cost, and no
 
 Full table with confidence intervals: [results/comparison.md](results/comparison.md).
 
+![Chart: good passages and correct answers for each configuration](docs/scores.svg)
+
+![Chart: for each configuration, how many questions end with a correct answer, a wasted passage or a missing passage](docs/outcomes.svg)
+
 **What I learned**
 
 1. **Keywords and reranking work best together.** Keywords find passages that vectors miss; the reranker puts them in the right order. Alone, each one helps less.
@@ -28,9 +36,33 @@ What failed and why: [failure_analysis.md](failure_analysis.md).
 
 ## How it works
 
-1. **Prepare:** PDFs are split into 800-character chunks, labelled with company, report and page, then stored in ChromaDB with their embeddings (`nomic-embed-text`).
-2. **Search:** vector search, plus BM25 keywords and a multilingual cross-encoder depending on `SEARCH_MODE`.
-3. **Answer:** the 4 best chunks go to `llama3.2` (3B, temperature 0). It must use only those chunks, cite them, and refuse if the answer isn't there.
+```mermaid
+flowchart TB
+    subgraph prep ["1. Prepare (once)"]
+        direction LR
+        docs["Documents<br/>PDF, Markdown, text"] --> chunks["800-character chunks<br/>+ company, report, page"]
+        chunks --> embed["nomic-embed-text<br/>embeddings"] --> chroma[("ChromaDB")]
+    end
+    subgraph search ["2. Search (SEARCH_MODE)"]
+        direction LR
+        q["Question<br/>CLI or REST API"] --> vec["Vector search<br/>top 20"]
+        q --> bm25["BM25 keywords<br/>top 20"]
+        vec --> rrf["Rank fusion<br/>(RRF)"]
+        bm25 --> rrf
+        rrf --> rerank["Cross-encoder reranker<br/>ONNX, reads up to 40"]
+    end
+    subgraph answer ["3. Answer"]
+        direction LR
+        top4["4 best chunks"] --> llm["llama3.2 3B<br/>temperature 0"]
+        llm --> ok["Answer<br/>with cited sources"]
+        llm --> no["Refusal<br/>if the answer isn't there"]
+    end
+    prep --> search --> answer
+```
+
+The diagram shows configuration D, the default. `SEARCH_MODE` switches parts of step 2 off: `vector` (A), `hybrid` (B), `vector+rerank` (C) or `hybrid+rerank` (D).
+
+The LLM must use only the 4 chunks it receives, cite them, and refuse if the answer isn't there.
 
 The code is in `rag_assistant/`; start with `core.py`.
 
@@ -49,11 +81,14 @@ You need [Ollama](https://ollama.com/download) and Python 3.12.
 ollama pull llama3.2 && ollama pull nomic-embed-text
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python -m rag_assistant.reranker        # downloads the reranker, about 490 MB
 
 # Demo on six fictional personal documents (lease, insurance, phone plan...)
 python -m rag_assistant ingest
 python -m rag_assistant ask "Quel préavis dois-je donner pour annuler mon abonnement au gym ?"
 ```
+
+This runs the best configuration measured, hybrid search with reranking. To skip the 490 MB download, set `SEARCH_MODE=vector`.
 
 A REST API is also available: `uvicorn rag_assistant.api:app`, or `docker compose up --build`.
 
@@ -75,6 +110,26 @@ python -m rag_assistant.benchmark run
 - Scanned documents aren't read, and each question is handled on its own.
 - This is not financial advice: the assistant is instructed to refuse questions like "should I buy this stock?".
 
-## Who did what
+## My role
 
-The code was written with Claude. I chose the use case and the corpus, validated the 50 questions and their reference answers, and graded 20 answers by hand to check the judge.
+The code was written with Claude. The decisions below are mine, some of them chosen among options Claude proposed.
+
+**Architecture**
+
+- Everything runs locally with open-source models, so private documents never leave the computer.
+- One pipeline with four search modes, chosen by a single setting, instead of four copies of the code.
+- ONNX rather than PyTorch to run the reranker, which keeps the installation light.
+- Stop at four configurations and publish, rather than keep adding features.
+
+**Experiment design**
+
+- The use case and the corpus: helping investors find facts in real company reports, with no generated documents. I asked for about 50 reports so that the search would really be put to the test.
+- Two improvements, tested separately (B and C), then together (D), against a simple baseline (A). Chunks, embeddings, LLM and temperature stay the same, so a difference comes from the search method.
+- Four kinds of questions: simple facts, figures in tables, several documents, and no answer at all, because an assistant must also know when to say no.
+- One rule: every published number comes from a real run, with its result file.
+
+**Validation**
+
+- I approved the 50 questions and their reference answers before any measurement.
+- After A's first results, I approved scoring passages by content rather than by page, and kept the first result file so the change is visible.
+- I graded 20 answers by hand, without seeing the judge's verdicts: we agreed on 18.
