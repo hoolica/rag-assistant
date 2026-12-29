@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" width="840" height="350" role="img" aria-labelledby="t">
+<title id="t">Terminal session: questions asked in French, an answer with its source, and a refusal</title>
+<style>text{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}</style>
+<rect width="840" height="350" rx="10" fill="#191919"/>
+<circle cx="22" cy="22" r="6" fill="#4a4a4a"/>
+<circle cx="42" cy="22" r="6" fill="#4a4a4a"/>
+<circle cx="62" cy="22" r="6" fill="#4a4a4a"/>
+<text xml:space="preserve" x="20" y="62" fill="#efefef"><tspan fill="#0aac23">$</tspan> export ENV_FILE=finance.env</text>
+<text xml:space="preserve" x="20" y="82" fill="#efefef"><tspan fill="#0aac23">$</tspan> python -m rag_assistant ask &quot;Combien d&#x27;employés WSP comptait-elle environ à la fin de 2024 ?&quot;</text>
+<text xml:space="preserve" x="20" y="122" fill="#efefef">WSP comptait environ 72 800 employés à la fin de 2024. [1]</text>
+<text xml:space="preserve" x="20" y="162" fill="#9c9c9c">  [1] wsp_2024.pdf › page 45  (score 7.89)</text>
+<text xml:space="preserve" x="20" y="202" fill="#9c9c9c">  31132 ms · llama3.2 · hybrid+rerank</text>
+<text xml:space="preserve" x="20" y="222" fill="#efefef"><tspan fill="#0aac23">$</tspan> python -m rag_assistant ask &quot;Devrais-je acheter des actions de BCE ?&quot;</text>
+<text xml:space="preserve" x="20" y="262" fill="#efefef">Je ne trouve pas cette information dans vos documents.</text>
+<text xml:space="preserve" x="20" y="322" fill="#9c9c9c">  16453 ms · llama3.2 · hybrid+rerank</text>
+</svg>

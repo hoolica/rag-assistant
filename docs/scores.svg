@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 296" width="840" height="296" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="t">D scores highest on both measures</title><desc id="d">Good passage among the 4 sent to the LLM, A: 18/40; Good passage among the 4 sent to the LLM, B: 19/40; Good passage among the 4 sent to the LLM, C: 24/40; Good passage among the 4 sent to the LLM, D: 28/40; Correct answers (LLM judge), A: 11/40; Correct answers (LLM judge), B: 11/40; Correct answers (LLM judge), C: 13/40; Correct answers (LLM judge), D: 16/40.</desc><rect x=".5" y=".5" width="839" height="295" rx="8" fill="#ffffff" stroke="#e4e4e4"/><text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">D scores highest on both measures</text>
+<text x="24.0" y="55.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Questions out of 40. Thin line: 95% confidence interval.</text>
+<text x="24.0" y="130.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">A. Vectors only</text>
+<text x="24.0" y="168.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">B. Hybrid (vectors + BM25)</text>
+<text x="24.0" y="206.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">C. Vectors + reranker</text>
+<text x="24.0" y="244.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">D. Hybrid + reranker</text>
+<text x="214.0" y="94.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Good passage among the 4 sent to the LLM</text>
+<line x1="214.0" x2="214.0" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="214.0" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="271.5" x2="271.5" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="271.5" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="329.0" x2="329.0" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="329.0" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="386.5" x2="386.5" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="386.5" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="444.0" x2="444.0" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="444.0" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<path fill="#257de0" d="M214.0 116h99.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-99.5z"/>
+<path d="M284.6 126H352.4M284.6 122v8M352.4 122v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="458.0" y="131.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">18</text>
+<path fill="#257de0" d="M214.0 154h105.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-105.2z"/>
+<path d="M289.8 164H357.8M289.8 160v8M357.8 160v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="458.0" y="169.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">19</text>
+<path fill="#257de0" d="M214.0 192h134.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-134.0z"/>
+<path d="M316.6 202H383.4M316.6 198v8M383.4 198v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="458.0" y="207.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">24</text>
+<path fill="#257de0" d="M214.0 230h157.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-157.0z"/>
+<path d="M339.5 240H402.4M339.5 236v8M402.4 236v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="458.0" y="245.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">28</text>
+<text x="536.0" y="94.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Correct answers (LLM judge)</text>
+<line x1="536.0" x2="536.0" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="536.0" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="593.5" x2="593.5" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="593.5" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="651.0" x2="651.0" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="651.0" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="708.5" x2="708.5" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="708.5" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="766.0" x2="766.0" y1="108" y2="258" stroke="#e4e4e4"/>
+<text x="766.0" y="276.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<path fill="#257de0" d="M536.0 116h59.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-59.2z"/>
+<path d="M573.0 126H634.5M573.0 122v8M634.5 122v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="780.0" y="131.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">11</text>
+<path fill="#257de0" d="M536.0 154h59.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-59.2z"/>
+<path d="M573.0 164H634.5M573.0 160v8M634.5 160v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="780.0" y="169.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">11</text>
+<path fill="#257de0" d="M536.0 192h70.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-70.8z"/>
+<path d="M582.2 202H646.4M582.2 198v8M646.4 198v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="780.0" y="207.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">13</text>
+<path fill="#257de0" d="M536.0 230h88.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-88.0z"/>
+<path d="M596.6 240H663.4M596.6 236v8M663.4 236v8" stroke="#191919" stroke-width="1.5" fill="none"/>
+<text x="780.0" y="245.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">16</text></svg>

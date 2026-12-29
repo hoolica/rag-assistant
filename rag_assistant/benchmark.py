@@ -339,11 +339,17 @@ def _cell(key: str, v) -> str:
     return f"{100 * v:.1f}%" if key.startswith("couverture") else f"{v:.3f}"
 
 
-def table() -> str:
+def latest_results() -> dict[str, tuple[str, dict]]:
+    """Configuration → (nom du fichier, résultats), en gardant le fichier le plus récent de chacune."""
     latest = {}
     for p in sorted(RESULTS.glob("*_[A-D].json")):
         r = json.loads(p.read_text(encoding="utf-8"))
         latest[r["config"]] = (p.name, r)
+    return latest
+
+
+def table() -> str:
+    latest = latest_results()
     cs = sorted(latest)
     lines = ["| Metric | " + " | ".join(f"{c}. {HEADERS[c]}" for c in cs) + " |", "|---" * (len(cs) + 1) + "|"]
     lines += [f"| {name} | " + " | ".join(_cell(k, latest[c][1]["mesures"].get(k)) for c in cs) + " |" for k, name in ROWS]

@@ -1,0 +1,14 @@
+$ export ENV_FILE=finance.env
+$ python -m rag_assistant ask "Combien d'employés WSP comptait-elle environ à la fin de 2024 ?"
+
+WSP comptait environ 72 800 employés à la fin de 2024. [1]
+
+  [1] wsp_2024.pdf › page 45  (score 7.89)
+
+  31132 ms · llama3.2 · hybrid+rerank
+$ python -m rag_assistant ask "Devrais-je acheter des actions de BCE ?"
+
+Je ne trouve pas cette information dans vos documents.
+
+
+  16453 ms · llama3.2 · hybrid+rerank
