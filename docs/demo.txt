@@ -1,3 +1,13 @@
+$ python -m rag_assistant ask "Quel préavis dois-je donner pour annuler mon abonnement au gym ?"
+
+Selon les documents fournis, le préavis pour annuler ton abonnement au gym est de 30 jours.
+
+  [1] abonnement_gym.pdf › page 1  (score -3.32)
+  [2] forfait_mobile.md › Contrat de service mobile — Télécom Boréal › Facturation  (score -3.84)
+  [3] abonnement_gym.pdf › page 1  (score -3.87)
+  [4] garantie_lave_vaisselle.md › Garantie du fabricant — Lave-vaisselle Nordika DW-450 › Couverture  (score -4.66)
+
+  13826 ms · llama3.2 · hybrid+rerank
 $ export ENV_FILE=finance.env
 $ python -m rag_assistant ask "Combien d'employés WSP comptait-elle environ à la fin de 2024 ?"
 

@@ -1,12 +1,18 @@
 # RAG assistant: does better search give better answers?
 
-A local assistant that answers questions about documents in French, cites its sources, and says so when it can't find the answer. I used it to compare four search methods on 50 real annual and quarterly reports (12 companies, 3,966 pages).
+I built this assistant to answer questions about my personal documents: lease, home insurance, phone plan, warranties. It runs entirely on my laptop, cites its sources, and says so when it can't find the answer.
 
-Everything runs on a laptop with open-source models: no API key, no cost, and no document leaves the computer.
+Six short documents were too few to tell a good search from a bad one. So I tested the same assistant on 50 real company reports (12 companies, 3,966 pages) and compared four search methods.
 
-![Terminal session: questions asked in French, an answer with its source, and a refusal](docs/demo.svg)
+It uses only open-source models: no API key, no cost, and no document leaves the computer.
 
-*A real session on the 50 reports ([text version](docs/demo.txt)). "About how many employees did WSP have at the end of 2024?" gets the right figure, with its source page. "Should I buy BCE shares?" gets a refusal: "I can't find this information in your documents."*
+![Terminal session: questions asked in French, answers with their sources, and a refusal](docs/demo.svg)
+
+*A real session ([text version](docs/demo.txt)), in French like the documents:*
+
+- *On the personal documents (fictional ones here), "How much notice do I need to give to cancel my gym membership?" Answer: 30 days. The model didn't cite a passage, so all four it received are listed.*
+- *On the 50 reports, "About how many employees did WSP have at the end of 2024?" Answer: about 72,800, with the source page.*
+- *"Should I buy BCE shares?" The assistant refuses: "I can't find this information in your documents."*
 
 ## Results
 

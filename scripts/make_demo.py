@@ -17,7 +17,7 @@ def main() -> None:
     rows = [part for line in lines for part in textwrap.wrap(line, COLS, subsequent_indent="    ") or [""]]
     height = TOP + len(rows) * LINE + 8
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" role="img" aria-labelledby="t">',
-           '<title id="t">Terminal session: questions asked in French, an answer with its source, and a refusal</title>',
+           '<title id="t">Terminal session: questions asked in French, answers with their sources, and a refusal</title>',
            "<style>text{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}</style>",
            f'<rect width="{W}" height="{height}" rx="10" fill="#191919"/>']
     out += [f'<circle cx="{22 + 20 * i}" cy="22" r="6" fill="#4a4a4a"/>' for i in range(3)]
